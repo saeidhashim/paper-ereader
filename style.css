@@ -1,6 +1,6 @@
 :root {
   color-scheme: dark;
-  --paper: #171614;
+  --paper: #000;
   --ink: #e9e2d7;
   --mute: #bcb2a4;
   --rule: #58524a;
@@ -10,6 +10,17 @@
 [hidden] { display: none !important; }
 body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--serif); -webkit-font-smoothing: antialiased; }
 main { max-width: 475px; margin: 0 auto; padding: 21px 22px 38px; }
+/* The reading column and outer edge stay black. Grain sits only in the side margins. */
+html { overscroll-behavior-y: none; scrollbar-width: none; }
+html::-webkit-scrollbar, body::-webkit-scrollbar { display: none; }
+body::before, body::after {
+  content: ''; position: fixed; z-index: 0; inset-block: 0; width: 16px;
+  pointer-events: none; background: url('paper-grain.png') repeat;
+  -webkit-mask-image: linear-gradient(to right, transparent 10%, black 45%, black 55%, transparent 95%);
+  mask-image: linear-gradient(to right, transparent 10%, black 45%, black 55%, transparent 95%);
+}
+body::before { left: max(0px, calc((100% - 475px) / 2)); }
+body::after { right: max(0px, calc((100% - 475px) / 2)); }
 h1, h2, h3, p { margin: 0; }
 a { color: inherit; text-decoration: none; }
 button { font: inherit; }
@@ -24,14 +35,13 @@ a:focus-visible, button:focus-visible, .saved-list:focus-visible { outline: 2px 
 .library-link { display: inline-flex; align-items: center; justify-content: center; gap: 7px; flex: none; min-height: 44px; padding: 0 11px; border: 1px solid var(--rule); border-radius: 5px; font-size: 15px; }
 .library-link .book { width: 17px; height: 17px; }
 .article-list { list-style: none; margin: 0; padding: 0; }
-.saved-list { --row: 3.75rem; margin-top: 13px; max-height: calc(3 * var(--row)); overflow-y: auto; overscroll-behavior-y: contain; scroll-snap-type: y proximity; scrollbar-width: thin; scrollbar-color: var(--rule) transparent; }
-.saved-row { height: var(--row); display: flex; align-items: center; gap: 5px; padding-left: 2px; scroll-snap-align: start; }
+.saved-list { margin-top: 13px; }
+.saved-row { min-height: 3.75rem; display: flex; align-items: center; gap: 5px; padding: 5px 0 5px 2px; }
 .saved-row, .catalog-row { border-bottom: 1px solid var(--rule); }
 .saved-row:last-child, .catalog-row:last-child { border-bottom-color: transparent; }
 .article-link { min-width: 0; font-size: 1.125rem; font-weight: 600; line-height: 1.22; letter-spacing: -.025em; overflow-wrap: anywhere; }
 .article-link:hover, .back-link:hover, .library-link:hover { text-decoration: underline; text-underline-offset: 3px; }
-.saved-row .article-link { flex: 1; display: flex; align-items: center; height: 100%; padding: 0 2px; }
-.saved-row .article-link span { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+.saved-row .article-link { flex: 1; display: flex; align-items: center; min-height: 44px; padding: 0 2px; }
 .saved-list :focus-visible, .saved-list:focus-visible { outline-offset: -2px; }
 .read-time { flex: none; color: var(--mute); font-size: .875rem; line-height: 1.25; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .library-intro { margin: 14px 2px 1px; color: var(--mute); font-size: .9375rem; line-height: 1.45; }
@@ -68,7 +78,7 @@ a:focus-visible, button:focus-visible, .saved-list:focus-visible { outline: 2px 
 .notice { padding: 12px 0 0; color: var(--mute); font-size: 13px; line-height: 1.5; }
 .notice:empty { display: none; }
 .empty { color: var(--mute); font-size: 15px; line-height: 1.55; margin: 16px 2px; }
-#remove-dialog { width: min(360px, calc(100% - 36px)); padding: 24px 20px 18px; border: 1px solid var(--rule); border-radius: 8px; background: #22201d; color: var(--ink); }
+#remove-dialog { width: min(360px, calc(100% - 36px)); padding: 24px 20px 18px; border: 1px solid var(--rule); border-radius: 8px; background: #101010; color: var(--ink); }
 #remove-dialog::backdrop { background: #0009; }
 #remove-dialog h2 { margin-bottom: 10px; font-size: 23px; line-height: 1.2; letter-spacing: -.03em; }
 #remove-message { color: var(--mute); font-size: 16px; line-height: 1.48; }
@@ -79,6 +89,7 @@ a:focus-visible, button:focus-visible, .saved-list:focus-visible { outline: 2px 
 @media (max-width: 340px) {
   main { padding-left: 18px; padding-right: 18px; }
   .library-head h1 { font-size: 31px; }
+  .saved-head h1 { font-size: 26px; }
   .library-link { padding-inline: 8px; }
   .reader { font-size: 17px; }
   .reader header h1 { font-size: 30px; }

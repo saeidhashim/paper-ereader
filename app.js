@@ -95,17 +95,15 @@ function saveButton(id, compactTitle='', update=false) {
   return button;
 }
 function finish(view, screen, focus=false) {
-  const oldList=app.querySelector('.saved-list');
-  if (oldList) savedScroll=oldList.scrollTop;
+  if (lastScreen==='saved') savedScroll=window.scrollY;
   if (lastScreen==='library') libraryScroll=window.scrollY;
   const active=document.activeElement;
   const focusKey=app.contains(active) && active.dataset.focus;
   app.replaceChildren(view);
   lastScreen=screen;
   if (screen==='library') window.scrollTo(0,libraryScroll);
+  else if (screen==='saved') window.scrollTo(0,savedScroll);
   else if (focus) window.scrollTo(0,0);
-  const savedList=app.querySelector('.saved-list');
-  if (savedList) savedList.scrollTop=savedScroll;
   if (focus) app.querySelector('h1')?.focus({preventScroll:true});
   else if (focusKey) {
     const target=[...app.querySelectorAll('[data-focus]')].find(item=>item.dataset.focus===focusKey && !item.disabled)
@@ -113,10 +111,9 @@ function finish(view, screen, focus=false) {
     (target || app.querySelector('h1'))?.focus({preventScroll:true});
   }
 }
-function articleList(cls, label, scrollable=false) {
+function articleList(cls, label) {
   const list=node('ul',`article-list ${cls}`);
   list.setAttribute('aria-labelledby',label);
-  if (scrollable) list.tabIndex=0;
   return list;
 }
 function rowLink(article,library=false) {
@@ -142,7 +139,7 @@ function renderSaved(focus) {
   head.append(title,browse);view.append(head,rule());
   const local=[...saved.values()].reverse();
   if (local.length) {
-    const list=articleList('saved-list',title.id,local.length>3);
+    const list=articleList('saved-list',title.id);
     for (const article of local) {
       const row=node('li','saved-row');row.append(rowLink(article),readTime(article.minutes),removeButton(article));list.append(row);
     }

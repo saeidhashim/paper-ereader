@@ -1,8 +1,8 @@
 'use strict';
 const scope = self.registration.scope;
 const prefix = `ereader-shell:${scope}:`;
-const cacheName = `${prefix}5`;
-const shellFiles = ['./index.html','./style.css','./app.js','./manifest.webmanifest','./reader-192.png','./reader-512.png'];
+const cacheName = `${prefix}6`;
+const shellFiles = ['./index.html','./style.css','./app.js','./manifest.webmanifest','./reader-192.png','./reader-512.png','./paper-grain.png'];
 const urls = new Set(shellFiles.map(file => new URL(file, scope).href));
 self.addEventListener('install', event => {
   event.waitUntil((async () => {
