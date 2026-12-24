@@ -3,70 +3,7 @@
     "id": "variyamkunnath-kunjahammed-haji",
     "title": "Variyamkunnath Kunjahammed Haji: A letter from the hills",
     "topic": "Kerala history",
-    "description": "A letter attributed to Haji opens a window onto Haji's life, the Malabar Rebellion, and the fight over how Kerala remembers both.",
-    "minutes": 7
-  },
-  {
-    "id": "soc-alert-first-15",
-    "title": "What a SOC does in the first 15 minutes",
-    "topic": "Cybersecurity",
-    "description": "Follow a suspicious sign-in from a noisy alert to a handoff another analyst could act on.",
-    "minutes": 3
-  },
-  {
-    "id": "ai-evaluation-time-horizon",
-    "title": "Can an AI really do two hours of work?",
-    "topic": "AI",
-    "description": "METR's time horizon measures task difficulty by human time. Here's what a two-hour score actually buys you.",
-    "minutes": 3
-  },
-  {
-    "id": "qatar-lng-supply-chain",
-    "title": "Why Qatar's LNG delays matter abroad",
-    "topic": "World affairs",
-    "description": "Follow an LNG cargo from Ras Laffan to an overseas buyer, and separate today's missing shipments from tomorrow's delayed capacity.",
-    "minutes": 3
-  },
-  {
-    "id": "backup-restore-drill",
-    "title": "A backup is only as good as its restore",
-    "topic": "Cybersecurity",
-    "description": "A fictional recovery drill shows why a green backup dashboard can hide a business that still cannot get back to work.",
-    "minutes": 3
-  },
-  {
-    "id": "ai-checkable-citations",
-    "title": "Why an AI can invent a convincing citation",
-    "topic": "AI",
-    "description": "A real court case shows the difference between a citation that looks right and a source that proves a claim.",
-    "minutes": 3
-  },
-  {
-    "id": "india-chip-supply-chain",
-    "title": "What counts as making a chip in India?",
-    "topic": "World affairs",
-    "description": "An Indian-designed chip can be fabricated abroad and still be a real achievement. Follow the stages to see what Semicon 2.0 is trying to change.",
-    "minutes": 3
-  },
-  {
-    "id": "maps",
-    "title": "How maps leave things out",
-    "topic": "Design",
-    "description": "A road, a river and a bus stop can all vanish as you zoom out. The trick is deciding which details a useful map cannot afford to lose.",
-    "minutes": 3
-  },
-  {
-    "id": "inside-a-phone",
-    "title": "What runs inside a phone?",
-    "topic": "Technology",
-    "description": "Tap a downloaded article and follow that single action through an Android app, its storage and the hardware beneath it.",
-    "minutes": 3
-  },
-  {
-    "id": "quiet-city",
-    "title": "Where the city goes quiet",
-    "topic": "Nature",
-    "description": "Walk the same block two ways and listen for the difference. Quiet has as much to do with what you hear as with what you don't.",
-    "minutes": 3
+    "description": "A letter written in 1921 opens a window onto Haji and the Malabar Rebellion.",
+    "minutes": 4
   }
 ]
