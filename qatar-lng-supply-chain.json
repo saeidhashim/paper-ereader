@@ -1,0 +1,36 @@
+{
+  "id": "qatar-lng-supply-chain",
+  "title": "Why Qatar’s LNG delays matter abroad",
+  "topic": "World affairs",
+  "minutes": 2,
+  "blocks": [
+    {
+      "type": "p",
+      "text": "Gas can reach a customer through a pipeline, but it can also go by sea. Cool it to a liquid at an export terminal, load it onto a specialised ship, and turn it back into gas at an import terminal. That's liquefied natural gas, or LNG. Each leg matters. A country can have gas in the ground and still be unable to deliver a particular cargo on time."
+    },
+    {
+      "type": "h2",
+      "text": "Capacity isn't the same as cargo"
+    },
+    {
+      "type": "p",
+      "text": "An LNG “train” is a production unit, not something that runs on rails. When a new train comes online, it takes time to reach its usual output. Extra production is therefore not all available on opening day. As of its 22 December 2026 update, the International Energy Agency (IEA) said the first train at Qatar's North Field East expansion was expected no earlier than the first half of 2027. End-2026 had been the previous target. The later date was an estimate, not a confirmed start."
+    },
+    {
+      "type": "h2",
+      "text": "How a delay reaches another country"
+    },
+    {
+      "type": "p",
+      "text": "An importer that needs gas quickly may look for a cargo it can buy on the spot market instead of waiting for more contracted supply. If several importers do that at once, they can end up competing for a limited number of cargoes. The IEA's 2026 gas security review describes how destination-flexible supplies can shift between markets and how lower storage leaves buyers less room to wait. An export delay doesn't set every country's gas price by itself; weather, storage and spare capacity can all change who feels it."
+    },
+    {
+      "type": "p",
+      "text": "When reading a new headline about Qatar's LNG, ask which link in the chain changed: the amount the terminal can produce, the number of cargoes leaving now, or the cost of getting replacement supply. Those are three different stories."
+    }
+  ],
+  "source": {
+    "label": "IEA: Global LNG Capacity Tracker",
+    "url": "https://www.iea.org/data-and-statistics/data-tools/global-lng-capacity-tracker"
+  }
+}

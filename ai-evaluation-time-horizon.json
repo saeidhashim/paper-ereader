@@ -1,0 +1,40 @@
+{
+  "id": "ai-evaluation-time-horizon",
+  "title": "Can an AI really do two hours of work?",
+  "topic": "AI",
+  "minutes": 2,
+  "blocks": [
+    {
+      "type": "p",
+      "text": "“This model has a two-hour time horizon” sounds like you can delegate a job, take a long lunch, and return to finished work. That is not what the metric says. The time on the label comes from how long a human expert takes to do a task, not how long the model runs."
+    },
+    {
+      "type": "h2",
+      "text": "Read the percentage as well as the clock"
+    },
+    {
+      "type": "p",
+      "text": "In METR's evaluations, a 50% time horizon is an estimate of the task duration at which an agent succeeds about half the time across the kinds of tasks being tested. A hypothetical two-hour 50% horizon doesn't promise a 50% chance on each task that takes two hours. The curve is fitted across tasks. One job at that duration may be much easier for the model than another."
+    },
+    {
+      "type": "p",
+      "text": "An 80% horizon asks about a higher level of reliability. Even that number says little on its own about whether the remaining failures would be cheap typos or costly mistakes. If you're comparing two results, look at the success threshold, task set and tools available to the model before comparing the headline scores."
+    },
+    {
+      "type": "h2",
+      "text": "Why it is harder to measure your actual work"
+    },
+    {
+      "type": "p",
+      "text": "Many tasks in METR's suite are self-contained software or technical tasks with defined success criteria. A college project may involve vague requirements, chasing someone for a file, and deciding whether a feature is worth building. A benchmark may say something useful about one part of that project without predicting how the whole project would go."
+    },
+    {
+      "type": "p",
+      "text": "If you want a useful personal benchmark, choose five representative tasks, write down how you'll judge them before the model starts, and count how often its output works without repair. You can also time the review. Sometimes the fastest answer leaves you with the longest cleanup."
+    }
+  ],
+  "source": {
+    "label": "METR: Task-completion time horizons",
+    "url": "https://metr.org/time-horizons/"
+  }
+}

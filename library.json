@@ -1,5 +1,41 @@
 [
   {
+    "id": "soc-alert-first-15",
+    "title": "What a SOC does in the first 15 minutes",
+    "topic": "Cybersecurity",
+    "minutes": 2
+  },
+  {
+    "id": "ai-evaluation-time-horizon",
+    "title": "Can an AI really do two hours of work?",
+    "topic": "AI",
+    "minutes": 2
+  },
+  {
+    "id": "qatar-lng-supply-chain",
+    "title": "Why Qatar’s LNG delays matter abroad",
+    "topic": "World affairs",
+    "minutes": 2
+  },
+  {
+    "id": "backup-restore-drill",
+    "title": "A backup is only as good as its restore",
+    "topic": "Cybersecurity",
+    "minutes": 2
+  },
+  {
+    "id": "ai-checkable-citations",
+    "title": "Why an AI can invent a convincing citation",
+    "topic": "AI",
+    "minutes": 2
+  },
+  {
+    "id": "india-chip-supply-chain",
+    "title": "What counts as making a chip in India?",
+    "topic": "World affairs",
+    "minutes": 2
+  },
+  {
     "id": "maps",
     "title": "How maps leave things out",
     "topic": "Design",

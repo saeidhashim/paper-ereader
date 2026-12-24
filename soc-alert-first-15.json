@@ -1,0 +1,40 @@
+{
+  "id": "soc-alert-first-15",
+  "title": "What a SOC does in the first 15 minutes",
+  "topic": "Cybersecurity",
+  "minutes": 2,
+  "blocks": [
+    {
+      "type": "p",
+      "text": "A dashboard calls a sign-in suspicious. The username is real, and the sign-in came from an unfamiliar device. Is it an account takeover or somebody who just replaced their phone? The first job in a security operations centre (SOC) is to separate what the alert actually shows from the story you can imagine around it."
+    },
+    {
+      "type": "h2",
+      "text": "Start with a timeline"
+    },
+    {
+      "type": "p",
+      "text": "Record the account, the timestamp and time zone, which system raised the alert, and whether the sign-in succeeded. Then look at nearby events from systems your team is allowed to use: identity logs, device records and help-desk tickets. A new device on its own tells you little. A new device followed by an unexpected password reset and a sensitive account change is harder to explain away."
+    },
+    {
+      "type": "p",
+      "text": "Look for a benign explanation without assuming one. If the help desk recently issued a replacement laptop, check that the timestamps and asset ID actually match. Confirm details with the user through a known company contact route, not by trusting a reply from the account you are investigating."
+    },
+    {
+      "type": "h2",
+      "text": "Decide what you know and what comes next"
+    },
+    {
+      "type": "p",
+      "text": "You may find that you have only enough evidence to escalate. That's fine. Write a handoff that says which facts you confirmed, what you didn't check, what could be affected, and which decision needs the next analyst. If urgent containment is needed, follow the team's approval rules and runbook. Disabling an account can interrupt real work, but delay can matter too."
+    },
+    {
+      "type": "p",
+      "text": "Good notes make the alert useful after your shift ends: someone else should be able to pick up the investigation without asking what you meant by “looks bad.” NIST's incident-response guidance treats preparation, detection, response and recovery as related work. The title's 15 minutes are a framing device, not a universal deadline."
+    }
+  ],
+  "source": {
+    "label": "NIST: Incident response recommendations",
+    "url": "https://csrc.nist.gov/pubs/sp/800/61/r3/final"
+  }
+}

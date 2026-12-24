@@ -1,0 +1,36 @@
+{
+  "id": "backup-restore-drill",
+  "title": "A backup is only as good as its restore",
+  "topic": "Cybersecurity",
+  "minutes": 2,
+  "blocks": [
+    {
+      "type": "p",
+      "text": "Imagine your coursework is in a cloud folder that syncs with your laptop. You delete a file by mistake. The deletion syncs. Syncing has done exactly what it promised, even though what you wanted was a second copy you could get back. Version history might help, but it is worth checking how far back it goes and what happens if you also lose access to the account."
+    },
+    {
+      "type": "h2",
+      "text": "Give the backup its own exit route"
+    },
+    {
+      "type": "p",
+      "text": "An offline copy is useful because the system that edits your everyday files cannot constantly reach it. Think of an external drive disconnected after a copy finishes. Encrypt sensitive backups and store the recovery information somewhere you can still reach if you lose your main device. A perfectly healthy encrypted backup is no help if its only recovery key is on the broken laptop."
+    },
+    {
+      "type": "h2",
+      "text": "Do a small restore before you need a big one"
+    },
+    {
+      "type": "p",
+      "text": "Choose an ordinary folder with a few different file types. Restore it into an empty test folder rather than writing over the original. Open a couple of files and check that the latest version you need is there. Notice what the process assumes: a working password, enough spare space, perhaps a second device or a cable you don't have."
+    },
+    {
+      "type": "p",
+      "text": "A team has two other questions: how much work can we afford to lose, and how long can we work without the system? A nightly backup may be fine for a shared reading list and inadequate for a system that takes orders all day. A restore drill gives you evidence for both answers. CISA recommends keeping offline, encrypted backups of critical data and regularly testing that they are usable."
+    }
+  ],
+  "source": {
+    "label": "CISA: #StopRansomware Guide",
+    "url": "https://www.cisa.gov/stopransomware/ransomware-guide"
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "id": "ai-checkable-citations",
+  "title": "Why an AI can invent a convincing citation",
+  "topic": "AI",
+  "minutes": 2,
+  "blocks": [
+    {
+      "type": "p",
+      "text": "A chatbot gives you a journal name, two authors and a neatly formatted quote. You search for the paper and it isn't there. The chatbot knew what a citation should look like. That doesn't mean it had a source. NIST calls this kind of confidently presented false output confabulation, often called hallucination."
+    },
+    {
+      "type": "h2",
+      "text": "Find the source, then find the claim"
+    },
+    {
+      "type": "p",
+      "text": "There are two separate checks. First, see whether the source exists: open the link and match the title, publisher, author and date. Then see whether it says what the chatbot claimed. A perfectly real paper about 200 adults at one clinic might be cited for a sweeping claim about all teenagers. The link works, but the claim doesn't."
+    },
+    {
+      "type": "p",
+      "text": "Quotes and numbers deserve the closest look. Search the actual document for the quoted phrase or find the table behind the number. If you can't find it, don't include it as a quote. If you can find only a recap, say that you're relying on the recap rather than implying you read the original."
+    },
+    {
+      "type": "h2",
+      "text": "Give the model a smaller job"
+    },
+    {
+      "type": "p",
+      "text": "For a class assignment, start with a retrieved source you can read. Ask the model to explain a passage, identify assumptions, or point out where the author stops short of a stronger conclusion. Treat its explanation as a draft and compare it with the passage. Giving a model relevant evidence helps you check its work; it isn't a guarantee that the model will use it correctly."
+    },
+    {
+      "type": "p",
+      "text": "The aim isn't to verify every harmless turn of phrase. Start with the claims that would change your decision or make you look careless if they turned out to be wrong."
+    }
+  ],
+  "source": {
+    "label": "NIST: Generative AI risk profile",
+    "url": "https://nvlpubs.nist.gov/nistpubs/AI/NIST.AI.600-1.pdf"
+  }
+}

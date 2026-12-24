@@ -1,0 +1,40 @@
+{
+  "id": "india-chip-supply-chain",
+  "title": "What counts as making a chip in India?",
+  "topic": "World affairs",
+  "minutes": 2,
+  "blocks": [
+    {
+      "type": "p",
+      "text": "A headline says India is building a chip plant. That could mean a plant that makes circuits on wafers or a plant that packages chips made elsewhere. Both are parts of manufacturing. They do different work, need different equipment and tell you different things about the country's supply chain."
+    },
+    {
+      "type": "h2",
+      "text": "From a design to a part you can use"
+    },
+    {
+      "type": "p",
+      "text": "A chip design specifies what its circuits should do. A fabrication plant, usually shortened to fab, builds circuits on a wafer. After fabrication, the individual chips need to be separated, tested and put into packages that connect them to the rest of a device. A packaged chip inside a factory controller might have been designed, fabricated and packaged in three places. Its final label doesn't tell you where each step happened."
+    },
+    {
+      "type": "h2",
+      "text": "What the July 2026 decision actually said"
+    },
+    {
+      "type": "p",
+      "text": "India's Press Information Bureau announced Cabinet approval of Semicon 2.0 on 15 July 2026, with a budget outlay of ₹1,27,500 crore. The package spans design, manufacturing equipment and materials, fabrication, packaging and testing, research, and training. Looking back at the first programme, the same statement listed nine packaging units among twelve approved manufacturing units. Those were approvals, not a claim that all twelve were producing chips."
+    },
+    {
+      "type": "h2",
+      "text": "How to read the next announcement"
+    },
+    {
+      "type": "p",
+      "text": "When you see an investment figure, look for the milestone beside it. Is this an approval, a plant under construction, a test run, or a line producing chips for paying customers? Then look at the intended product. A process used for equipment in a car or factory isn't trying to win the same race as the latest phone processor. Those two questions are more useful than asking whether one investment makes India self-sufficient."
+    }
+  ],
+  "source": {
+    "label": "India Press Information Bureau: Semicon 2.0 approval",
+    "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2284796&lang=1&reg=6"
+  }
+}
