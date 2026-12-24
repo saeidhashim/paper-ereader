@@ -9,11 +9,13 @@
   <title>E-reader</title>
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="reader-192.png">
+  <script src="theme.js"></script>
   <link rel="stylesheet" href="style.css">
   <script src="app.js" defer></script>
 </head>
 <body>
   <main>
+    <div class="theme-bar" id="theme-bar" hidden><button class="theme-button" type="button" id="theme-button"></button></div>
     <div id="app"><h1>On this phone</h1><p class="notice">Opening your reader…</p><noscript><p>Enable JavaScript to use the reader.</p></noscript></div>
     <dialog id="remove-dialog" aria-labelledby="remove-heading" aria-describedby="remove-message">
       <h2 id="remove-heading">Remove download?</h2>

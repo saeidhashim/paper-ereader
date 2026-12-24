@@ -10,6 +10,8 @@ const marks = {
   check:'M4.6 11.7 L9.6 16.2 Q14.3 10.1 19 6.2',
   down:'M12.1 3.7 Q11.6 8.4 12 15.1 M7.9 11.3 L12 15.6 Q14.4 13 16 11.2 M4.3 15.9 L4 19.7 Q11.2 20.2 19.9 19.8 L19.7 15.5',
   remove:'M12 3.6 C16.9 3.5 20.3 7.3 20.3 12 C20.3 16.6 16.5 20.4 11.7 20.4 C7 20.4 3.6 16.6 3.6 12 C3.6 7.5 7.4 3.7 12 3.6 Z M8.4 12 L15.6 12',
+  sun:'M12 7.5 A4.5 4.5 0 1 1 12 16.5 A4.5 4.5 0 1 1 12 7.5 Z M12 2.7 V4.7 M12 19.3 V21.3 M2.7 12 H4.7 M19.3 12 H21.3 M5.4 5.4 L6.8 6.8 M17.2 17.2 L18.6 18.6 M5.4 18.6 L6.8 17.2 M17.2 6.8 L18.6 5.4',
+  moon:'M19.9 15.2 A8.7 8.7 0 0 1 8.9 4.2 A8.7 8.7 0 1 0 19.9 15.2 Z',
   back:'M19.8 12.3 Q12.1 11.8 4.3 12.1 M10.3 6.9 Q7 9.9 4.2 12.2 L10 17.5',
 };
 let catalog = [];
@@ -46,6 +48,22 @@ function drawn(cls, view, path, aspect='xMidYMid meet') {
   return svg;
 }
 function icon(name) { return drawn(`ink-mark ${name}`, '0 0 24 24', marks[name]); }
+const themeButton=document.getElementById('theme-button');
+function labelThemeButton(current) {
+  const light=current!=='light';
+  themeButton.replaceChildren(icon(light?'sun':'moon'),light?'Light':'Dark');
+  themeButton.setAttribute('aria-label',light?'Switch to light mode':'Switch to dark mode');
+}
+labelThemeButton(document.documentElement.dataset.theme);
+if (typeof applyReaderTheme==='function') {
+  document.getElementById('theme-bar').hidden=false;
+  themeButton.addEventListener('click',()=>{
+    const next=applyReaderTheme(document.documentElement.dataset.theme==='light'?'dark':'light');
+    labelThemeButton(next);
+    try { localStorage.setItem(themeKey,next); } catch {}
+  });
+  addEventListener('storage',event=>{ if (event.key===themeKey) labelThemeButton(applyReaderTheme(event.newValue)); });
+}
 function rule() { return drawn('stroke', '0 0 320 6', 'M1 3.5 Q18 2.4 43 3.1 T98 3.4 Q126 3.8 158 2.8 Q178 2.4 205 3.2 T256 3.2 Q282 2.8 319 3.5', 'none'); }
 function sketch() { return drawn('outline', '0 0 144 48', 'M10 2.9 Q42 1.5 70 2.7 Q104 3.4 132 2.2 Q141 3.2 141.7 10 L142 35.5 Q141.4 43.6 135.2 44.7 Q98 45.9 73 45.2 Q34 44.6 9.9 45.7 Q2 45.3 2.5 38 L2 12.5 Q1.9 5.1 10 2.9 Z', 'none'); }
 function savedNote() { const label=node('span','saved-note'); label.append(icon('check'),'Saved offline'); return label; }
