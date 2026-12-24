@@ -1,0 +1,24 @@
+{
+  "id": "inside-a-phone",
+  "title": "What runs inside a phone?",
+  "topic": "Technology",
+  "minutes": 1,
+  "blocks": [
+    {
+      "type": "p",
+      "text": "Press a letter on your phone and a few things happen before it appears. A touch sensor tells the phone where your finger landed. The operating system sends that information to the keyboard. The keyboard decides which letter you meant, and the app puts that character into a line of text."
+    },
+    {
+      "type": "h2",
+      "text": "One small job at a time"
+    },
+    {
+      "type": "p",
+      "text": "While that happens, the phone may also be playing a song or downloading a photo. Your apps share the hardware. The operating system gives them time on the processor, manages memory, and mediates access to things like the microphone and the network."
+    },
+    {
+      "type": "p",
+      "text": "Next time an app asks to use your microphone, imagine a door between the app and the hardware. The permission dialog is the phone asking you whether to open it."
+    }
+  ]
+}

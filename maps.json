@@ -1,0 +1,24 @@
+{
+  "id": "maps",
+  "title": "How maps leave things out",
+  "topic": "Design",
+  "minutes": 1,
+  "blocks": [
+    {
+      "type": "p",
+      "text": "A station map doesn’t tell you where the bakery is. It tells you which platform to stand on. A neighbourhood map might do the opposite. Both are useful because each leaves something out."
+    },
+    {
+      "type": "p",
+      "text": "Think about how you’d draw the way to your favourite café for a friend. You might skip three streets and mark the blue gate where they need to turn. The gate matters more than the exact shape of the road."
+    },
+    {
+      "type": "h2",
+      "text": "What makes the cut?"
+    },
+    {
+      "type": "p",
+      "text": "Start with the question the map is meant to answer. If it helps someone take the next turn, it belongs. If it doesn’t, leave it for a different map."
+    }
+  ]
+}

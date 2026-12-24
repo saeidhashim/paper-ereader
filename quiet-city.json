@@ -1,0 +1,24 @@
+{
+  "id": "quiet-city",
+  "title": "Where the city goes quiet",
+  "topic": "Nature",
+  "minutes": 1,
+  "blocks": [
+    {
+      "type": "p",
+      "text": "Walk the same route twice, once along the main road and once behind the buildings. The second walk may sound so different that it feels like another neighbourhood. Without the nearest traffic in your ears, you might hear a gate click, shoes on gravel, or water moving down a drain."
+    },
+    {
+      "type": "h2",
+      "text": "A five-minute walk"
+    },
+    {
+      "type": "p",
+      "text": "Pick a corner you usually pass without stopping. For a minute, listen without looking for the source. What sound is furthest away? What repeats? Walk a little farther and stop again. Notice what has disappeared and what has taken its place."
+    },
+    {
+      "type": "p",
+      "text": "You don’t have to find perfect silence. The useful part is hearing more than one thing at a time."
+    }
+  ]
+}

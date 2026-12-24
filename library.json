@@ -1,0 +1,20 @@
+[
+  {
+    "id": "maps",
+    "title": "How maps leave things out",
+    "topic": "Design",
+    "minutes": 1
+  },
+  {
+    "id": "inside-a-phone",
+    "title": "What runs inside a phone?",
+    "topic": "Technology",
+    "minutes": 1
+  },
+  {
+    "id": "quiet-city",
+    "title": "Where the city goes quiet",
+    "topic": "Nature",
+    "minutes": 1
+  }
+]
