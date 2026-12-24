@@ -10,7 +10,6 @@ const marks = {
   check:'M4.6 11.7 L9.6 16.2 Q14.3 10.1 19 6.2',
   down:'M12.1 3.7 Q11.6 8.4 12 15.1 M7.9 11.3 L12 15.6 Q14.4 13 16 11.2 M4.3 15.9 L4 19.7 Q11.2 20.2 19.9 19.8 L19.7 15.5',
   back:'M19.8 12.3 Q12.1 11.8 4.3 12.1 M10.3 6.9 Q7 9.9 4.2 12.2 L10 17.5',
-  open:'M4.3 12.1 Q12.1 11.8 19.8 12.3 M14 6.9 Q17 9.9 19.8 12.3 L14 17.5',
 };
 let catalog = [];
 let saved = new Map();
@@ -20,7 +19,6 @@ let shellReady = false;
 let connection = null;
 let libraryFailed = false;
 let renderVersion = 0;
-let installPrompt = null;
 let cachedOpen = null; // This session's currently open article, not an offline download.
 let libraryLoaded = false;
 let sharedRefresh = null;
@@ -56,11 +54,16 @@ function readyNotice() {
 }
 function link(href,cls,text) { const a=node('a',cls,text);a.href=href;return a; }
 function articleHref(id) { return `#read/${id}`; }
-function saveButton(id) {
-  const button=node('button','sketch');
+function saveButton(id, compactTitle='') {
+  const button=node('button',compactTitle?'download-button':'sketch');
   button.type='button';
   button.dataset.save=id;
-  button.append(sketch(),icon('down'),saving.has(id)?'Saving…':'Save offline');
+  if (compactTitle) {
+    button.setAttribute('aria-label', `${saving.has(id) ? 'Saving' : 'Save offline:'} ${compactTitle}`);
+    button.append(saving.has(id)?'…':icon('down'));
+  } else {
+    button.append(sketch(),icon('down'),saving.has(id)?'Saving…':'Save offline');
+  }
   button.disabled=saving.has(id)||!storageReady||!shellReady||!navigator.onLine;
   button.addEventListener('click', () => saveArticle(id));
   return button;
@@ -69,41 +72,61 @@ function finish(view, focus=false) {
   app.replaceChildren(view);
   if (focus) { window.scrollTo(0,0); app.querySelector('h1')?.focus({preventScroll:true}); }
 }
+function articleList(cls, label, scrollable) {
+  const list=node('ul',`article-list ${cls}`);
+  list.setAttribute('aria-labelledby',label);
+  if (scrollable) list.tabIndex=0;
+  return list;
+}
 function renderLibrary(focus) {
+  const oldSaved=app.querySelector('.saved-list');
+  const oldReading=app.querySelector('.reading-list');
+  const savedScroll=oldSaved?.scrollTop||0;
+  const readingScroll=oldReading?.scrollTop||0;
+  const focused=document.activeElement;
+  const focusedList=[oldSaved,oldReading].find(list=>list?.contains(focused));
+  const focusedId=focused?.dataset?.save||focused?.dataset?.article;
+  const wasDownload=!!focused?.dataset?.save;
   const view=document.createDocumentFragment();
   const head=node('header','library-head');head.append(h1('Library'),icon('book'));view.append(head,rule());
   const savedSection=node('section','saved');
   const savedTitle=node('h2','','On this phone');savedTitle.id='saved-heading';savedSection.setAttribute('aria-labelledby',savedTitle.id);savedSection.append(savedTitle);
-  for (const article of [...saved.values()].reverse()) {
-    const row=node('article','entry'); const title=node('h3');const anchor=link(articleHref(article.id),'article-link');
-    anchor.append(node('span','',article.title),icon('open')); title.append(anchor);row.append(title,savedNote());savedSection.append(row);
+  const local=[...saved.values()].reverse();
+  const savedList=articleList('saved-list',savedTitle.id,local.length>3);
+  for (const article of local) {
+    const row=node('li','library-row');const anchor=link(articleHref(article.id),'article-link');
+    anchor.dataset.article=article.id;anchor.append(node('span','',article.title));row.append(anchor);savedList.append(row);
   }
-  if (!saved.size) savedSection.append(node('p','empty','No saved articles yet.'));
+  if (local.length) savedSection.append(savedList);
+  else savedSection.append(node('p','empty','No saved articles yet.'));
   view.append(savedSection,rule(true));
   const reading=node('section','reading');const title=node('h2','','Reading list');title.id='reading-heading';reading.setAttribute('aria-labelledby',title.id);reading.append(title);
   const offline = !navigator.onLine || (libraryFailed && !catalog.length);
   const entries = offline ? [] : catalog.filter(entry => !saved.has(entry.id));
-  entries.forEach((entry,i) => {
-    if (i) reading.append(rule(true));
-    const row=node('article','entry queued'); const name=node('h3');
-    name.append(link(articleHref(entry.id),'',entry.title));
-    const foot=node('div','entry-foot');foot.append(node('span','topic',entry.topic),saveButton(entry.id));
-    row.append(name,foot);
-    if (failures.has(entry.id)) row.append(node('p','notice',failures.get(entry.id)));
-    reading.append(row);
-  });
-  if (!entries.length) reading.append(node('p','empty', offline ? 'Connect to Wi-Fi to see and save more articles.' : libraryLoaded ? 'No new articles to save.' : 'Checking for articles…'));
+  const readingList=articleList('reading-list',title.id,entries.length>5);
+  let downloadError='';
+  for (const entry of entries) {
+    const row=node('li','library-row');const anchor=link(articleHref(entry.id),'article-link');
+    anchor.dataset.article=entry.id;anchor.append(node('span','',entry.title));
+    row.append(anchor,saveButton(entry.id,entry.title));readingList.append(row);
+    if (failures.has(entry.id)) downloadError=failures.get(entry.id);
+  }
+  if (entries.length) reading.append(readingList);
+  else reading.append(node('p','empty', offline ? 'Connect to Wi-Fi to see and save more articles.' : libraryLoaded ? 'No new articles to save.' : 'Checking for articles…'));
+  if (downloadError) reading.append(node('p','notice',downloadError));
   view.append(reading);
   const warning=readyNotice();if (warning) view.append(node('p','notice',warning));
-  if (!matchMedia('(display-mode: standalone)').matches && !navigator.standalone && shellReady && navigator.onLine) {
-    const details=node('details','notice install-note'); details.append(node('summary','','Install on Android'));
-    if (installPrompt) {
-      const button=node('button','sketch','Install E-reader');button.type='button';button.prepend(sketch());
-      button.addEventListener('click',async () => { try { await installPrompt.prompt(); } catch { status.textContent='Use the Chrome menu to install the reader.'; } finally { installPrompt=null; } });details.append(button);
-    }
-    details.append(node('p','','Open the Chrome menu, tap Add to home screen, then Install.'));view.append(details);
-  }
   document.title='Library | E-reader';finish(view,focus);
+  if (!focus) {
+    savedList.scrollTop=savedScroll;readingList.scrollTop=readingScroll;
+    if (focusedList) {
+      const targetList=focusedList===oldSaved?savedList:readingList;
+      const target=focusedId && (wasDownload ? targetList.querySelector(`[data-save="${focusedId}"]:enabled`) : null)
+        || focusedId && targetList.querySelector(`[data-article="${focusedId}"]`)
+        || targetList.querySelector('.article-link') || targetList;
+      if (target.isConnected) target.focus({preventScroll:true});
+    }
+  }
 }
 function readerFrame(article, focus, failure='') {
   const view=document.createDocumentFragment();const nav=node('nav','reader-nav');nav.setAttribute('aria-label','Reader');
@@ -215,8 +238,6 @@ addEventListener('hashchange',()=>{status.textContent='';cachedOpen=null;void re
 addEventListener('offline',()=>void render());
 addEventListener('online',()=>{void render();void refreshCatalog();});
 document.addEventListener('visibilitychange',()=>{if (document.visibilityState==='visible' && navigator.onLine && Date.now()-lastCatalogCheck>15000) void refreshCatalog();});
-addEventListener('beforeinstallprompt',event=>{event.preventDefault();installPrompt=event;if (!routedArticle()) void render();});
-addEventListener('appinstalled',()=>{installPrompt=null;if (!routedArticle()) void render();});
 (async()=>{
   try { connection=await dbOpen();const all=await dbOp('readonly',store=>store.getAll());saved=new Map(all.map(article=>[article.id,articleClean(article,article.id)]));storageReady=true; }
   catch { storageReady=false; }
