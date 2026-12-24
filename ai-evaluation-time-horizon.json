@@ -2,39 +2,70 @@
   "id": "ai-evaluation-time-horizon",
   "title": "Can an AI really do two hours of work?",
   "topic": "AI",
-  "minutes": 2,
+  "description": "METR's time horizon measures task difficulty by human time. Here's what a two-hour score actually buys you.",
+  "minutes": 3,
   "blocks": [
     {
       "type": "p",
-      "text": "“This model has a two-hour time horizon” sounds like you can delegate a job, take a long lunch, and return to finished work. That is not what the metric says. The time on the label comes from how long a human expert takes to do a task, not how long the model runs."
+      "text": "Your AI coding tool produces the first screen of a flashcard app while your tea is still hot. Ask it to fix a bug that appears only after an offline app update and it may spend the whole conversation changing the wrong file. Both requests are software tasks. Both can be written in a sentence. If a company tells you its model can now do \"two hours of work,\" which of those experiences should you expect?"
+    },
+    {
+      "type": "p",
+      "text": "The number might come from a good benchmark, but it is easy to hear the wrong claim. A time horizon does not mean the agent ran for two hours, and it does not mean it can replace a person for two hours. It says something about performance across a set of tasks sorted by how long people take to do them."
     },
     {
       "type": "h2",
-      "text": "Read the percentage as well as the clock"
+      "text": "What METR put on the clock"
     },
     {
       "type": "p",
-      "text": "In METR's evaluations, a 50% time horizon is an estimate of the task duration at which an agent succeeds about half the time across the kinds of tasks being tested. A hypothetical two-hour 50% horizon doesn't promise a 50% chance on each task that takes two hours. The curve is fitted across tasks. One job at that duration may be much easier for the model than another."
+      "text": "In a 2025 paper, METR and collaborators looked at how reliably AI agents could finish multi-step software and reasoning tasks. Humans with relevant expertise provided the baseline times. The agents attempted tasks and the researchers assessed whether they succeeded. In general, success became less likely as the human-time estimate went up. That gave the researchers a useful way to summarize performance beyond a single overall score."
     },
     {
       "type": "p",
-      "text": "An 80% horizon asks about a higher level of reliability. Even that number says little on its own about whether the remaining failures would be cheap typos or costly mistakes. If you're comparing two results, look at the success threshold, task set and tools available to the model before comparing the headline scores."
+      "text": "Imagine a curve where the horizontal axis is the task's length in human time and the vertical axis is how often the model succeeds. Pick a success rate, such as 50 percent. Follow it across to the curve, then down to a duration. If it lands at two hours, that is the 50 percent time horizon for that evaluation. Nothing says the model spent two hours working. Nothing guarantees it will succeed on the task you have in mind. On the fitted curve, you are looking at the point where the odds are roughly even."
+    },
+    {
+      "type": "p",
+      "text": "The published paper and METR's write-up also use real historical data to discuss progress over time. The 2025 analysis estimated that its 50 percent horizon had roughly doubled every seven months over the period it studied. A result about that period is not a live model ranking. A trend line extrapolated into the future is a prediction with assumptions, not a schedule for when a model will take over your work."
     },
     {
       "type": "h2",
-      "text": "Why it is harder to measure your actual work"
+      "text": "Why it feels smarter than it is, until it feels dumber"
     },
     {
       "type": "p",
-      "text": "Many tasks in METR's suite are self-contained software or technical tasks with defined success criteria. A college project may involve vague requirements, chasing someone for a file, and deciding whether a feature is worth building. A benchmark may say something useful about one part of that project without predicting how the whole project would go."
+      "text": "Imagine two tasks with the same human time. One has a tidy prompt, everything needed in a repository, and tests that say whether the fix worked. The other requires understanding a vague complaint, collecting account context and deciding whether a change would delete somebody's locally saved files. The second job contains a lot the test may not see. It may have serious consequences even if its code change is tiny. Time is useful as a proxy for difficulty across tasks. It cannot make two hours in one kind of job equal to two hours in another."
     },
     {
       "type": "p",
-      "text": "If you want a useful personal benchmark, choose five representative tasks, write down how you'll judge them before the model starts, and count how often its output works without repair. You can also time the review. Sometimes the fastest answer leaves you with the longest cleanup."
+      "text": "That is also why \"it solved a two-hour task once\" and \"I can rely on it to do my two-hour tasks\" are different claims. Ask what the success threshold was, which tools the model could use, who supplied the human timings, and what counted as success. Errors can cost more than the original job if a plausible answer leads you down the wrong path. In a high-stakes workflow, a 50 percent milestone can be good research news and a poor deployment standard."
+    },
+    {
+      "type": "h2",
+      "text": "A benchmark you can run on your own coding project"
+    },
+    {
+      "type": "p",
+      "text": "Pick a handful of ordinary tasks in a project you already understand. For a reader app, they might be \"display a short description,\" \"keep saved articles after a release,\" and \"open a downloaded article after closing and restarting offline.\" Write how you would know that each one passed before handing it off. For the offline test, first tell the agent which state must survive and then check it in a browser. A screenshot of the online app does not count as an offline pass."
+    },
+    {
+      "type": "p",
+      "text": "Keep the same tasks and conditions when comparing tools. Track how often you get a usable result, how much you had to prompt again, and how much review you did afterward. Maybe one tool wins on speed and another leaves less cleanup. You do not need to pretend your five examples are a scientific benchmark to find that out. METR's measure is good for asking whether a class of agents is getting better at longer tasks. Your own experiments answer whether the next one can help you ship something you would trust on your phone."
     }
   ],
   "source": {
-    "label": "METR: Task-completion time horizons",
-    "url": "https://metr.org/time-horizons/"
-  }
+    "label": "METR: Measuring AI Ability to Complete Long Software Tasks",
+    "url": "https://metr.org/blog/2025-03-19-measuring-ai-ability-to-complete-long-tasks/"
+  },
+  "sources": [
+    {
+      "label": "METR: Measuring AI Ability to Complete Long Software Tasks",
+      "url": "https://metr.org/blog/2025-03-19-measuring-ai-ability-to-complete-long-tasks/"
+    },
+    {
+      "label": "NeurIPS 2025: The peer-reviewed paper",
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2025/file/85069585133c4c168c865e65d72e9775-Paper-Conference.pdf"
+    }
+  ]
 }

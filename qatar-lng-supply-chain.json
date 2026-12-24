@@ -1,36 +1,71 @@
 {
   "id": "qatar-lng-supply-chain",
-  "title": "Why Qatar’s LNG delays matter abroad",
+  "title": "Why Qatar's LNG delays matter abroad",
   "topic": "World affairs",
-  "minutes": 2,
+  "description": "Follow an LNG cargo from Ras Laffan to an overseas buyer, and separate today's missing shipments from tomorrow's delayed capacity.",
+  "minutes": 3,
   "blocks": [
     {
       "type": "p",
-      "text": "Gas can reach a customer through a pipeline, but it can also go by sea. Cool it to a liquid at an export terminal, load it onto a specialised ship, and turn it back into gas at an import terminal. That's liquefied natural gas, or LNG. Each leg matters. A country can have gas in the ground and still be unable to deliver a particular cargo on time."
+      "text": "Picture a cargo that has not left Ras Laffan. For someone in Qatar it is an export that cannot be delivered as planned. For a utility overseas it may be gas it was counting on burning weeks from now. For a trader who was never buying from Qatar, it still matters: the utility looking for a replacement now wants the same handful of available shipments everybody else wants. The effects travel even when the ship does not."
+    },
+    {
+      "type": "p",
+      "text": "Liquefied natural gas, or LNG, makes that chain possible. Natural gas is cooled until it becomes a liquid, loaded onto a specialized ship and turned back into gas at the destination. A buyer needs a delivery window, a port able to take the cargo and a way to get the gas from the terminal into the system. Saying \"there's gas somewhere else\" skips all the work done by those links."
     },
     {
       "type": "h2",
-      "text": "Capacity isn't the same as cargo"
+      "text": "Two different shortages"
     },
     {
       "type": "p",
-      "text": "An LNG “train” is a production unit, not something that runs on rails. When a new train comes online, it takes time to reach its usual output. Extra production is therefore not all available on opening day. As of its 22 December 2026 update, the International Energy Agency (IEA) said the first train at Qatar's North Field East expansion was expected no earlier than the first half of 2027. End-2026 had been the previous target. The later date was an estimate, not a confirmed start."
+      "text": "The first shortage is about production and shipments that already existed. During the 2026 Middle East conflict, damage at Qatar's Ras Laffan site took existing capacity offline. Disruption to shipping through the Strait of Hormuz made it harder to get gas out even where plants could still operate. One problem comes from a damaged plant; the other from a disputed shipping route. Opening the route would not repair a plant. Repairing a plant would not, by itself, clear ships to leave."
+    },
+    {
+      "type": "p",
+      "text": "The second shortage is measured against the future people were planning for. A country counting on new export capacity from Qatar's North Field expansion might have expected an easier market in a few years. If those added volumes come later, favourable supply assumptions can fail even after current production starts to recover. That does not mean every phase of an expansion has the same dates or suffers exactly the same delay."
+    },
+    {
+      "type": "p",
+      "text": "The dates were still separating late in 2026. In a December 5 CNBC interview at the Doha Forum, Qatar's energy minister, Saad Sherida Al Kaabi, said he expected commissioning of the North Field East expansion to begin in the first or second quarter of 2027. He gave a much later expectation, mid to late 2029, for the two damaged LNG trains, the units that turn gas into LNG. Commissioning is not the same thing as every new unit operating at full output. Those were the minister's expectations in that interview, not promises that the next few years will follow a neat timetable."
     },
     {
       "type": "h2",
-      "text": "How a delay reaches another country"
+      "text": "How an importer who never bought from Qatar feels it"
     },
     {
       "type": "p",
-      "text": "An importer that needs gas quickly may look for a cargo it can buy on the spot market instead of waiting for more contracted supply. If several importers do that at once, they can end up competing for a limited number of cargoes. The IEA's 2026 gas security review describes how destination-flexible supplies can shift between markets and how lower storage leaves buyers less room to wait. An export delay doesn't set every country's gas price by itself; weather, storage and spare capacity can all change who feels it."
+      "text": "Imagine two importers looking for cargoes during a shortage. One bought most of its future gas under contracts and has some room to draw down storage. The other needs to find replacement cargoes soon. The second buyer may bid more, drawing flexible shipments away from their ordinary destinations. With fewer spare cargoes to go around, buyers in otherwise separate regions can find themselves competing with each other. Physical capacity still puts a ceiling on what money can do; an extra cargo is no help on a particular day if you have nowhere to unload it."
     },
     {
       "type": "p",
-      "text": "When reading a new headline about Qatar's LNG, ask which link in the chain changed: the amount the terminal can produce, the number of cargoes leaving now, or the cost of getting replacement supply. Those are three different stories."
+      "text": "The IEA's Global Gas Security Review makes the point with data from March to October 2026: LNG loadings from Qatar and the UAE fell by more than 60 billion cubic metres of gas equivalent compared with a year earlier, while other regions added more than 40 billion cubic metres of LNG output. The units matter. This is gas volume expressed on a common basis, not the size of the liquid in the holds. Other producers offset a substantial share of the drop. They did not erase it. The report describes Asian buyers taking more cargoes from the Atlantic Basin, mainly the United States, as part of the adjustment."
+    },
+    {
+      "type": "p",
+      "text": "There is a final effect that can disappear in big price charts. Some buyers do not just pay more for the same amount of gas. They cut consumption, switch fuels where possible, or postpone activity. The IEA linked the tight market and high prices to lower gas use in several markets, with some power systems switching towards coal. A lower number for gas demand can be evidence of strain rather than evidence that the shortage did not matter."
+    },
+    {
+      "type": "p",
+      "text": "Next time a headline says Qatar's LNG is \"back,\" ask what the word refers to. Have ships resumed loading? Has a damaged train been repaired? Has a new train begun commissioning, or is it delivering regularly? Each step is good news for a different part of the chain. Only when you know which one happened can you tell what it means for the people waiting on the other end."
     }
   ],
   "source": {
-    "label": "IEA: Global LNG Capacity Tracker",
-    "url": "https://www.iea.org/data-and-statistics/data-tools/global-lng-capacity-tracker"
-  }
+    "label": "IEA: Global Gas Security Review 2026",
+    "url": "https://www.iea.org/reports/global-gas-security-review-2026/executive-summary"
+  },
+  "sources": [
+    {
+      "label": "IEA: Global Gas Security Review 2026",
+      "url": "https://www.iea.org/reports/global-gas-security-review-2026/executive-summary"
+    },
+    {
+      "label": "CNBC: Interview with Qatar's energy minister, Dec. 5, 2026",
+      "url": "https://www.cnbc.com/2026/12/05/hormuz-disruption-cost-qatar-billions-of-dollars-energy-minister.html"
+    },
+    {
+      "label": "Reuters: QatarEnergy on the Hormuz crisis and LNG expansion",
+      "url": "https://www.reuters.com/business/energy/qatarenergy-says-hormuz-crisis-may-delay-lng-expansion-projects-2026-09-21/"
+    }
+  ]
 }

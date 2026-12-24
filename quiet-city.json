@@ -2,23 +2,58 @@
   "id": "quiet-city",
   "title": "Where the city goes quiet",
   "topic": "Nature",
-  "minutes": 1,
+  "description": "Walk the same block two ways and listen for the difference. Quiet has as much to do with what you hear as with what you don't.",
+  "minutes": 3,
   "blocks": [
     {
       "type": "p",
-      "text": "Walk the same route twice, once along the main road and once behind the buildings. The second walk may sound so different that it feels like another neighbourhood. Without the nearest traffic in your ears, you might hear a gate click, shoes on gravel, or water moving down a drain."
+      "text": "Walk from a main road into a side street and pay attention to the moment the place changes. The city did not stop. There may still be a bus behind you, someone moving a metal shutter and a fan turning in a window. But you can suddenly hear two birds picking their way through a tree or the sound of a footstep in the lane. What changed is not always just the total amount of sound. It can be the mix of sounds and which ones are now easier to pick out."
+    },
+    {
+      "type": "p",
+      "text": "Researchers call that mix a soundscape. It includes sounds from animals, weather and running water, and from people and machines. A courtyard with people talking is not silent, but it might feel easier on the ears than a road with the same rough loudness. A patch of trees next to a busy road might look peaceful in a photo while sounding almost exactly like the road. That is why the question \"Where does the city go quiet?\" is worth answering with your ears instead of a map alone."
     },
     {
       "type": "h2",
-      "text": "A five-minute walk"
+      "text": "What scientists listened for"
     },
     {
       "type": "p",
-      "text": "Pick a corner you usually pass without stopping. For a minute, listen without looking for the source. What sound is furthest away? What repeats? Walk a little farther and stop again. Notice what has disappeared and what has taken its place."
+      "text": "In a 2021 study published in the Proceedings of the National Academy of Sciences, Rachel Buxton and colleagues brought together earlier studies on natural sound and examined how often natural and human-caused sounds could be heard at acoustic monitoring spots in U.S. national parks. Their synthesis found that listening to natural sounds was associated with better outcomes such as more positive feelings and less stress or annoyance in the studies they analysed. It was not an instruction to swap healthcare for a playlist. The studies used different setups and measures, and only some measured outcomes like heart rate or blood pressure."
     },
     {
       "type": "p",
-      "text": "You don’t have to find perfect silence. The useful part is hearing more than one thing at a time."
+      "text": "The park recordings add a detail that is easy to miss. A place can have natural sounds and human noise at the same time. Finding a bird call on a recording does not mean the site was protected from traffic or aircraft. National parks are also a very different setting from a city lane in Kerala or Doha. The point is not to import their numbers into your own street. The recordings show why asking whether natural sounds can be heard is different from asking whether they are the sounds that set the character of a place."
+    },
+    {
+      "type": "h2",
+      "text": "A walk with two stops"
+    },
+    {
+      "type": "p",
+      "text": "Try this somewhere you can stand safely. Choose two contrasting locations, one near traffic and another around a corner, in a courtyard or on the edge of a park. Spend a minute at each. Count nothing at first. Pay attention to what keeps returning and what arrives in bursts. A constant distant engine is a different experience from a sudden horn. A steady sound such as water can change which other sounds you notice, even if it does not remove them."
+    },
+    {
+      "type": "p",
+      "text": "Now make a short list of what you heard: steady background, sudden interruption, living or natural sound, and sounds close enough to identify. See which category changed most between the two stops. If the place behind the corner feels calmer, is that because the traffic is quieter, because you can no longer hear a high, sharp squeak, or because there is now a sound you actually want to listen to? Your conclusions will be observations about two places at one time. Repeat the same walk later and they may change. A school bell, a rain shower or different traffic patterns can tell a different story."
+    },
+    {
+      "type": "p",
+      "text": "That modest exercise keeps you from falling into a trap. Urban quiet is sometimes discussed like a premium feature, something a person has to drive out of town to buy themselves. A route local people use every day can matter more. A well-placed bench around a corner from a noisy road or a footpath that spends a little more time behind buildings might give people a more pleasant place to pause. Finding out whether it actually does requires listening at the times people use it."
+    },
+    {
+      "type": "p",
+      "text": "Next time you find a spot you like, resist reaching for music straight away. Give the place a minute. You might hear the roads farther away, or the ordinary sounds that never stood a chance against them. The city may not have gone quiet in the strict sense. It may simply have become a place where you get to hear more than one thing."
+    }
+  ],
+  "source": {
+    "label": "Rachel Buxton et al., PNAS: A synthesis of health benefits of natural sounds",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8040792/"
+  },
+  "sources": [
+    {
+      "label": "Rachel Buxton et al., PNAS: A synthesis of health benefits of natural sounds",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8040792/"
     }
   ]
 }

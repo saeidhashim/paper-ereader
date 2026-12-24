@@ -9,6 +9,7 @@ const marks = {
   book:'M12.2 6.4 C9.3 4.4 6.5 4 2.9 5.1 L2.7 18.3 C6.5 17.3 9.4 18 12 19.8 C14.7 17.9 17.8 17.3 21.2 18.5 L21.4 5.2 C17.9 4.1 15 4.4 12.2 6.4 Z M12.2 6.7 L12 19.1',
   check:'M4.6 11.7 L9.6 16.2 Q14.3 10.1 19 6.2',
   down:'M12.1 3.7 Q11.6 8.4 12 15.1 M7.9 11.3 L12 15.6 Q14.4 13 16 11.2 M4.3 15.9 L4 19.7 Q11.2 20.2 19.9 19.8 L19.7 15.5',
+  remove:'M12 3.6 C16.9 3.5 20.3 7.3 20.3 12 C20.3 16.6 16.5 20.4 11.7 20.4 C7 20.4 3.6 16.6 3.6 12 C3.6 7.5 7.4 3.7 12 3.6 Z M8.4 12 L15.6 12',
   back:'M19.8 12.3 Q12.1 11.8 4.3 12.1 M10.3 6.9 Q7 9.9 4.2 12.2 L10 17.5',
 };
 let catalog = [];
@@ -22,6 +23,10 @@ let renderVersion = 0;
 let cachedOpen = null; // This session's currently open article, not an offline download.
 let libraryLoaded = false;
 let sharedRefresh = null;
+let libraryScroll = 0;
+let savedScroll = 0;
+let lastScreen = '';
+let removal = null;
 
 function node(tag, cls='', content=null) {
   const element = document.createElement(tag);
@@ -41,122 +46,226 @@ function drawn(cls, view, path, aspect='xMidYMid meet') {
   return svg;
 }
 function icon(name) { return drawn(`ink-mark ${name}`, '0 0 24 24', marks[name]); }
-function rule(quiet=false) { return drawn(`stroke${quiet?' quiet':''}`, '0 0 320 6', 'M1 3.5 Q18 2.4 43 3.1 T98 3.4 Q126 3.8 158 2.8 Q178 2.4 205 3.2 T256 3.2 Q282 2.8 319 3.5', 'none'); }
+function rule() { return drawn('stroke', '0 0 320 6', 'M1 3.5 Q18 2.4 43 3.1 T98 3.4 Q126 3.8 158 2.8 Q178 2.4 205 3.2 T256 3.2 Q282 2.8 319 3.5', 'none'); }
 function sketch() { return drawn('outline', '0 0 144 48', 'M10 2.9 Q42 1.5 70 2.7 Q104 3.4 132 2.2 Q141 3.2 141.7 10 L142 35.5 Q141.4 43.6 135.2 44.7 Q98 45.9 73 45.2 Q34 44.6 9.9 45.7 Q2 45.3 2.5 38 L2 12.5 Q1.9 5.1 10 2.9 Z', 'none'); }
 function savedNote() { const label=node('span','saved-note'); label.append(icon('check'),'Saved offline'); return label; }
 function h1(text) { const title=node('h1','route-heading',text); title.tabIndex=-1; return title; }
-function readyNotice() {
+function readyNotice(showCatalogWarnings=true) {
   if (!isSecureContext) return 'Open the HTTPS site to install or save articles offline.';
   if (!storageReady) return 'Offline storage is unavailable here. Try opening the reader in Chrome outside private browsing.';
   if (!shellReady) return 'Offline reading is not ready yet. Open or reload the library on Wi-Fi to set it up.';
-  if (libraryFailed) return saved.size ? 'Could not refresh the reading list. Saved articles are still on this phone.' : 'Could not refresh the reading list. Reconnect to Wi-Fi and try again.';
+  if (showCatalogWarnings && navigator.onLine && libraryFailed) return catalog.length ? 'Could not refresh the Library. Showing its last loaded list.' : 'Reconnect to Wi-Fi and try again.';
   return '';
 }
 function link(href,cls,text) { const a=node('a',cls,text);a.href=href;return a; }
-function articleHref(id) { return `#read/${id}`; }
-function saveButton(id, compactTitle='') {
-  const button=node('button',compactTitle?'download-button':'sketch');
+function isLibrary() { return location.hash==='#library'; }
+function routeLink(hash, cls, text=null, back=false) {
+  const a=link(hash || '#',cls,text);
+  a.addEventListener('click',event=>{
+    if (event.button!==0 || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+    event.preventDefault();
+    if (location.hash===hash) return;
+    if (back && history.state?.readerFrom===hash) history.back();
+    else {
+      if (back) history.replaceState(null,'',hash || `${location.pathname}${location.search}`);
+      else history.pushState({readerFrom:location.hash},'',hash);
+      routeChanged();
+    }
+  });
+  return a;
+}
+function articleHref(id, library=false) { return `${library?'#library/read/':'#read/'}${id}`; }
+function readTime(minutes) {
+  const time=node('span','read-time',`${minutes}m`);
+  time.setAttribute('aria-label',`${minutes} ${minutes===1?'minute':'minutes'}`);
+  return time;
+}
+function saveButton(id, compactTitle='', update=false) {
+  const button=node('button',compactTitle?'row-button':'sketch');
   button.type='button';
-  button.dataset.save=id;
+  button.dataset.focus=`save-${id}`;
   if (compactTitle) {
     button.setAttribute('aria-label', `${saving.has(id) ? 'Saving' : 'Save offline:'} ${compactTitle}`);
     button.append(saving.has(id)?'…':icon('down'));
   } else {
-    button.append(sketch(),icon('down'),saving.has(id)?'Saving…':'Save offline');
+    button.append(sketch(),icon('down'),saving.has(id)?'Saving…':update?'Update download':'Save offline');
   }
   button.disabled=saving.has(id)||!storageReady||!shellReady||!navigator.onLine;
-  button.addEventListener('click', () => saveArticle(id));
+  button.addEventListener('click', () => saveArticle(id,update));
   return button;
 }
-function finish(view, focus=false) {
+function finish(view, screen, focus=false) {
+  const oldList=app.querySelector('.saved-list');
+  if (oldList) savedScroll=oldList.scrollTop;
+  if (lastScreen==='library') libraryScroll=window.scrollY;
+  const active=document.activeElement;
+  const focusKey=app.contains(active) && active.dataset.focus;
   app.replaceChildren(view);
-  if (focus) { window.scrollTo(0,0); app.querySelector('h1')?.focus({preventScroll:true}); }
+  lastScreen=screen;
+  if (screen==='library') window.scrollTo(0,libraryScroll);
+  else if (focus) window.scrollTo(0,0);
+  const savedList=app.querySelector('.saved-list');
+  if (savedList) savedList.scrollTop=savedScroll;
+  if (focus) app.querySelector('h1')?.focus({preventScroll:true});
+  else if (focusKey) {
+    const target=[...app.querySelectorAll('[data-focus]')].find(item=>item.dataset.focus===focusKey && !item.disabled)
+      || [...app.querySelectorAll('[data-focus]')].find(item=>item.dataset.focus===focusKey.replace(/^save-/,'article-'));
+    (target || app.querySelector('h1'))?.focus({preventScroll:true});
+  }
 }
-function articleList(cls, label, scrollable) {
+function articleList(cls, label, scrollable=false) {
   const list=node('ul',`article-list ${cls}`);
   list.setAttribute('aria-labelledby',label);
   if (scrollable) list.tabIndex=0;
   return list;
 }
-function renderLibrary(focus) {
-  const oldSaved=app.querySelector('.saved-list');
-  const oldReading=app.querySelector('.reading-list');
-  const savedScroll=oldSaved?.scrollTop||0;
-  const readingScroll=oldReading?.scrollTop||0;
-  const focused=document.activeElement;
-  const focusedList=[oldSaved,oldReading].find(list=>list?.contains(focused));
-  const focusedId=focused?.dataset?.save||focused?.dataset?.article;
-  const wasDownload=!!focused?.dataset?.save;
+function rowLink(article,library=false) {
+  const a=routeLink(articleHref(article.id,library),'article-link');
+  a.append(node('span','',article.title));
+  a.dataset.focus=`article-${article.id}`;
+  return a;
+}
+function removeButton(article) {
+  const button=node('button','row-button remove-button');
+  button.type='button';
+  button.dataset.focus=`remove-${article.id}`;
+  button.setAttribute('aria-label',`Remove saved copy of ${article.title}`);
+  button.append(icon('remove'));
+  button.addEventListener('click',()=>confirmRemoval(article));
+  return button;
+}
+function renderSaved(focus) {
   const view=document.createDocumentFragment();
-  const head=node('header','library-head');head.append(h1('Library'),icon('book'));view.append(head,rule());
-  const savedSection=node('section','saved');
-  const savedTitle=node('h2','','On this phone');savedTitle.id='saved-heading';savedSection.setAttribute('aria-labelledby',savedTitle.id);savedSection.append(savedTitle);
+  const head=node('header','library-head saved-head');
+  const title=h1('On this phone');title.id='saved-heading';
+  const browse=routeLink('#library','library-link');browse.dataset.focus='library';browse.append(icon('book'),'Library');
+  head.append(title,browse);view.append(head,rule());
   const local=[...saved.values()].reverse();
-  const savedList=articleList('saved-list',savedTitle.id,local.length>3);
-  for (const article of local) {
-    const row=node('li','library-row');const anchor=link(articleHref(article.id),'article-link');
-    anchor.dataset.article=article.id;anchor.append(node('span','',article.title));row.append(anchor);savedList.append(row);
-  }
-  if (local.length) savedSection.append(savedList);
-  else savedSection.append(node('p','empty','No saved articles yet.'));
-  view.append(savedSection,rule(true));
-  const reading=node('section','reading');const title=node('h2','','Reading list');title.id='reading-heading';reading.setAttribute('aria-labelledby',title.id);reading.append(title);
-  const offline = !navigator.onLine || (libraryFailed && !catalog.length);
-  const entries = offline ? [] : catalog.filter(entry => !saved.has(entry.id));
-  const readingList=articleList('reading-list',title.id,entries.length>5);
-  let downloadError='';
-  for (const entry of entries) {
-    const row=node('li','library-row');const anchor=link(articleHref(entry.id),'article-link');
-    anchor.dataset.article=entry.id;anchor.append(node('span','',entry.title));
-    row.append(anchor,saveButton(entry.id,entry.title));readingList.append(row);
-    if (failures.has(entry.id)) downloadError=failures.get(entry.id);
-  }
-  if (entries.length) reading.append(readingList);
-  else reading.append(node('p','empty', offline ? 'Connect to Wi-Fi to see and save more articles.' : libraryLoaded ? 'No new articles to save.' : 'Checking for articles…'));
-  if (downloadError) reading.append(node('p','notice',downloadError));
-  view.append(reading);
-  const warning=readyNotice();if (warning) view.append(node('p','notice',warning));
-  document.title='Library | E-reader';finish(view,focus);
-  if (!focus) {
-    savedList.scrollTop=savedScroll;readingList.scrollTop=readingScroll;
-    if (focusedList) {
-      const targetList=focusedList===oldSaved?savedList:readingList;
-      const target=focusedId && (wasDownload ? targetList.querySelector(`[data-save="${focusedId}"]:enabled`) : null)
-        || focusedId && targetList.querySelector(`[data-article="${focusedId}"]`)
-        || targetList.querySelector('.article-link') || targetList;
-      if (target.isConnected) target.focus({preventScroll:true});
+  if (local.length) {
+    const list=articleList('saved-list',title.id,local.length>3);
+    for (const article of local) {
+      const row=node('li','saved-row');row.append(rowLink(article),readTime(article.minutes),removeButton(article));list.append(row);
     }
+    view.append(list);
+  } else {
+    view.append(node('p','empty',storageReady ? 'No saved articles yet. Open the Library to find something to read.' : 'No saved articles available.'));
   }
+  const warning=readyNotice(false);if (warning) view.append(node('p','notice',warning));
+  document.title='On this phone | E-reader';finish(view,'saved',focus);
+}
+function renderLibrary(focus) {
+  const view=document.createDocumentFragment();
+  const back=routeLink('','back-link',null,true);back.dataset.focus='saved';back.append(icon('back'),'On this phone');view.append(back);
+  const head=node('header','library-head');const title=h1('Library');title.id='library-heading';head.append(title,icon('book'));view.append(head,rule());
+  view.append(node('p','library-intro',navigator.onLine ? 'Find something to read. Tap the download icon to keep it offline.' : 'You’re offline. Only downloaded articles will open.'));
+  if (catalog.length) {
+    const list=articleList('catalog-list',title.id);
+    for (const entry of catalog) {
+      const row=node('li','catalog-row');
+      const info=node('div','catalog-info');
+      const top=node('div','catalog-title');top.append(rowLink(entry,true),readTime(entry.minutes));info.append(top);
+      const description=descriptionClean(entry.description);
+      if (description) info.append(node('p','description',description));
+      if (failures.has(entry.id)) info.append(node('p','notice',failures.get(entry.id)));
+      const check=node('span','row-state');
+      if (saved.has(entry.id)) { check.title='Saved offline';check.setAttribute('role','img');check.setAttribute('aria-label','Saved offline');check.append(icon('check')); }
+      row.append(info,saved.has(entry.id)?check:saveButton(entry.id,entry.title));list.append(row);
+    }
+    view.append(list);
+  } else {
+    const message=!navigator.onLine ? 'Connect to Wi-Fi to load the Library. Your downloads are still on this phone.' : libraryLoaded ? (libraryFailed?'The Library could not load.':'No articles in the Library yet.') : 'Checking for articles…';
+    view.append(node('p','empty',message));
+  }
+  const warning=readyNotice();if (warning) view.append(node('p','notice',warning));
+  document.title='Library | E-reader';finish(view,'library',focus);
+}
+const removeDialog=document.getElementById('remove-dialog');
+const removeMessage=document.getElementById('remove-message');
+const removeError=document.getElementById('remove-error');
+const removeCancel=document.getElementById('remove-cancel');
+const removeConfirm=document.getElementById('remove-confirm');
+function confirmRemoval(article) {
+  if (removal || !saved.has(article.id) || !storageReady) return;
+  removal={article,busy:false};
+  removeMessage.textContent=`“${article.title}” will no longer be available offline. You can download it again from the Library.`;
+  removeError.textContent='';
+  removeDialog.showModal();
+}
+removeCancel.addEventListener('click',()=>removeDialog.close());
+removeDialog.addEventListener('cancel',event=>{if (removal?.busy) event.preventDefault();});
+removeDialog.addEventListener('close',()=>{
+  if (removeDialog.open) return;
+  const id=removal?.article.id;removal=null;
+  if (id && !location.hash && !app.contains(document.activeElement)) {
+    const original=app.querySelector(`[data-focus="remove-${id}"]`);
+    (original || app.querySelector('.saved-list .article-link') || app.querySelector('.library-link'))?.focus({preventScroll:true});
+  }
+});
+removeConfirm.addEventListener('click',async()=>{
+  if (!removal || removal.busy) return;
+  const current=removal;
+  current.busy=true;removeCancel.disabled=true;removeConfirm.disabled=true;
+  const id=current.article.id;
+  try {
+    await dbOp('readwrite',store=>store.delete(id));
+    saved.delete(id);failures.delete(id);
+    if (cachedOpen?.id===id) cachedOpen=null;
+    removeDialog.close();
+    status.textContent='Download removed from this phone.';
+    void render();
+  } catch {
+    removeError.textContent='Could not remove the download. It is still saved on this phone.';
+  } finally {
+    current.busy=false;removeCancel.disabled=false;removeConfirm.disabled=false;
+    if (removeDialog.open) removeConfirm.focus();
+  }
+});
+function sameArticle(a,b) {
+  return a.title===b.title && a.topic===b.topic && a.minutes===b.minutes && JSON.stringify(a.blocks)===JSON.stringify(b.blocks) && JSON.stringify(a.sources)===JSON.stringify(b.sources);
 }
 function readerFrame(article, focus, failure='') {
   const view=document.createDocumentFragment();const nav=node('nav','reader-nav');nav.setAttribute('aria-label','Reader');
-  const back=link('#','back-link');back.append(icon('back'),'Library');nav.append(back);
-  if (article && saved.has(article.id)) nav.append(savedNote());
+  const fromLibrary=location.hash.startsWith('#library/');
+  const back=routeLink(fromLibrary?'#library':'','back-link',null,true);
+  back.append(icon('back'),fromLibrary?'Library':'On this phone');nav.append(back);
+  const local=article && saved.get(article.id);
+  const update=!!local && !sameArticle(local,article);
+  if (local && !update) nav.append(savedNote());
   view.append(nav,rule());
   const body=node('article','reader'); const header=node('header');
   if (!article) {
     header.append(h1(failure ? 'Article unavailable' : 'Opening article…'));
     body.append(header); if (failure) body.append(node('p','reader-note',failure));
   } else {
-    const info=`${article.topic} · ${article.minutes} min read`;
+    const info=`${article.topic} · ${article.minutes}m`;
     header.append(node('p','topic',info),h1(article.title));body.append(header);
-    if (!saved.has(article.id)) {
-      const action=node('div','reader-action');action.append(saveButton(article.id));const warning=readyNotice();if (warning) action.append(node('p','notice',warning));if (failures.has(article.id)) action.append(node('p','notice',failures.get(article.id)));body.append(action);
+    if (!local || update) {
+      const action=node('div','reader-action');action.append(saveButton(article.id,'',update));
+      if (update) action.append(node('p','notice','You’re reading the new version. The older copy is still saved on this phone.'));
+      const warning=readyNotice(false);if (warning) action.append(node('p','notice',warning));
+      if (failures.has(article.id)) action.append(node('p','notice',failures.get(article.id)));
+      body.append(action);
     }
     for (const block of article.blocks) body.append(node(block.type,'',block.text));
-    if (article.source) {
-      const source=node('p','source-note');const a=link(article.source.url,'',article.source.label);a.rel='noreferrer noopener';a.target='_blank';source.append('Source: ',a);body.append(source);
+    if (article.sources.length) {
+      const source=node('footer','source-note');
+      const label=node('p','source-label',article.sources.length===1?'Source':'Sources');source.append(label);
+      const list=node('ul');label.id='sources-heading';list.setAttribute('aria-labelledby',label.id);
+      for (const item of article.sources) {
+        const row=node('li');const a=link(item.url,'',item.label);a.rel='noreferrer noopener';a.target='_blank';row.append(a);list.append(row);
+      }
+      source.append(list);body.append(source);
     }
   }
-  view.append(body);document.title=article ? `${article.title} | E-reader` : 'Reader | E-reader';finish(view,focus);
+  view.append(body);document.title=article ? `${article.title} | E-reader` : 'Reader | E-reader';finish(view,'reader',focus);
 }
-function routedArticle() { return /^#read\/([a-z0-9-]{1,80})$/.exec(location.hash)?.[1]; }
+function routedArticle() { return /^#(?:library\/)?read\/([a-z0-9-]{1,80})$/.exec(location.hash)?.[1]; }
 async function render(focus=false) {
   const version=++renderVersion;
   const id=routedArticle();
-  if (!id) return renderLibrary(focus);
+  if (!id) return isLibrary() ? renderLibrary(focus) : renderSaved(focus);
   const offlineCopy=saved.get(id);
-  if (offlineCopy) return readerFrame(offlineCopy,focus);
+  if (offlineCopy && (!location.hash.startsWith('#library/') || !navigator.onLine)) return readerFrame(offlineCopy,focus);
   if (cachedOpen?.id===id) return readerFrame(cachedOpen,focus);
   readerFrame(null,false);
   try {
@@ -164,9 +273,10 @@ async function render(focus=false) {
     if (renderVersion!==version) return;
     cachedOpen=article;readerFrame(article,focus);
   } catch {
-    if (renderVersion===version) readerFrame(null,focus,'This article is not saved on this phone. Reconnect to Wi-Fi to open it.');
+    if (renderVersion===version) readerFrame(offlineCopy || null,focus,'This article is not saved on this phone. Reconnect to Wi-Fi to open it.');
   }
 }
+function descriptionClean(value) { return typeof value==='string' && value.length<=220 ? value.trim() : ''; }
 function entryOk(e) { return !!e && /^[a-z0-9-]{1,80}$/.test(e.id) && typeof e.id==='string' && typeof e.title==='string' && e.title.length>0 && e.title.length<=250 && typeof e.topic==='string' && e.topic.length>0 && e.topic.length<=100 && Number.isInteger(e.minutes) && e.minutes>0; }
 function sourceClean(source) {
   if (!source || typeof source.label!=='string' || !source.label.trim() || typeof source.url!=='string') return undefined;
@@ -174,7 +284,10 @@ function sourceClean(source) {
 }
 function articleClean(e, id) {
   if (!entryOk(e) || e.id!==id || !Array.isArray(e.blocks) || e.blocks.length===0 || e.blocks.length>500 || !e.blocks.every(x=>x && ['p','h2'].includes(x.type) && typeof x.text==='string' && x.text.trim() && x.text.length<=20000)) throw new Error('Invalid article');
-  return {id:e.id,title:e.title,topic:e.topic,minutes:e.minutes,blocks:e.blocks.map(({type,text})=>({type,text})),source:sourceClean(e.source)};
+  const sources=(Array.isArray(e.sources)?e.sources.slice(0,24):[]).map(sourceClean).filter(Boolean);
+  const source=sourceClean(e.source);
+  if (!sources.length && source) sources.push(source);
+  return {id:e.id,title:e.title,topic:e.topic,minutes:e.minutes,description:descriptionClean(e.description),blocks:e.blocks.map(({type,text})=>({type,text})),source,sources};
 }
 async function json(path) {
   const abort=new AbortController();
@@ -204,17 +317,18 @@ function dbOp(mode,action) {
     tx.onerror=()=>reject(tx.error || request.error);
   });
 }
-async function saveArticle(id) {
-  if (saved.has(id)||saving.has(id)||!shellReady||!storageReady) return;
+async function saveArticle(id, update=false) {
+  if (saved.has(id)!==update||saving.has(id)||!shellReady||!storageReady||!navigator.onLine) return;
   saving.add(id);failures.delete(id);status.textContent='';void render();
   try {
     const article=await fetchArticle(id);
     await dbOp('readwrite',store=>store.put(article));
     saved.set(id,article);
-    status.textContent='Article saved on this phone.';
+    if (routedArticle()===id) cachedOpen=article;
+    status.textContent=update?'Download updated on this phone.':'Article saved on this phone.';
     navigator.storage?.persist?.().catch(()=>{});
   } catch (error) {
-    const message=error?.name==='QuotaExceededError' ? 'Not saved. This phone is out of space for the reader.' : 'Not saved. Check your Wi-Fi and try again.';
+    const message=update ? 'Could not update. The previous download is still saved.' : error?.name==='QuotaExceededError' ? 'Not saved. This phone is out of space for the reader.' : 'Not saved. Check your Wi-Fi and try again.';
     failures.set(id,message);status.textContent=message;
   } finally { saving.delete(id);void render(); }
 }
@@ -234,7 +348,12 @@ function installSetup() {
     await navigator.serviceWorker.ready;shellReady=true;void render();
   }).catch(()=>{ shellReady=false;void render(); });
 }
-addEventListener('hashchange',()=>{status.textContent='';cachedOpen=null;void render(true);});
+function routeChanged() {
+  if (removeDialog.open && !removal?.busy) removeDialog.close();
+  status.textContent='';cachedOpen=null;void render(true);
+  if (isLibrary() && navigator.onLine && Date.now()-lastCatalogCheck>15000) void refreshCatalog();
+}
+addEventListener('hashchange',routeChanged);
 addEventListener('offline',()=>void render());
 addEventListener('online',()=>{void render();void refreshCatalog();});
 document.addEventListener('visibilitychange',()=>{if (document.visibilityState==='visible' && navigator.onLine && Date.now()-lastCatalogCheck>15000) void refreshCatalog();});

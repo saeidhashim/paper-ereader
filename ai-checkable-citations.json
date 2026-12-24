@@ -2,39 +2,66 @@
   "id": "ai-checkable-citations",
   "title": "Why an AI can invent a convincing citation",
   "topic": "AI",
-  "minutes": 2,
+  "description": "A real court case shows the difference between a citation that looks right and a source that proves a claim.",
+  "minutes": 3,
   "blocks": [
     {
       "type": "p",
-      "text": "A chatbot gives you a journal name, two authors and a neatly formatted quote. You search for the paper and it isn't there. The chatbot knew what a citation should look like. That doesn't mean it had a source. NIST calls this kind of confidently presented false output confabulation, often called hallucination."
+      "text": "The airline's lawyers could not find the court decisions that the other side was citing. It was an awkward thing to say in a federal lawsuit: here are the names, here are the citations, and we think some of these cases do not exist. The judge asked for copies. More convincing-looking material arrived. That material did not make the cases real."
+    },
+    {
+      "type": "p",
+      "text": "In June 2023, a U.S. federal judge in Mata v. Avianca sanctioned lawyers and their firm after nonexistent judicial opinions and fabricated citations were submitted. The order is more interesting than the headline about ChatGPT. It shows that the first mistake was not the last chance to stop it. A citation someone else cannot locate should lead you to the original source, or to an honest admission that you cannot find one. Instead, the people responsible for the filing continued to defend the material before the court."
     },
     {
       "type": "h2",
-      "text": "Find the source, then find the claim"
+      "text": "A string that looks exactly like evidence"
     },
     {
       "type": "p",
-      "text": "There are two separate checks. First, see whether the source exists: open the link and match the title, publisher, author and date. Then see whether it says what the chatbot claimed. A perfectly real paper about 200 adults at one clinic might be cited for a sweeping claim about all teenagers. The link works, but the claim doesn't."
+      "text": "Citations have patterns. Academic papers have titles, authors and publication years. Court decisions have parties, courts and formal references. A language model can reproduce these forms well. The presence of the form still does not mean the thing named in it exists. This is one problem covered by NIST's generative-AI risk profile under confabulation: a system can present erroneous content that reads as though it has a reliable basis."
     },
     {
       "type": "p",
-      "text": "Quotes and numbers deserve the closest look. Search the actual document for the quoted phrase or find the table behind the number. If you can't find it, don't include it as a quote. If you can find only a recap, say that you're relying on the recap rather than implying you read the original."
+      "text": "There are several ways to get burned. The source might be entirely invented. It might be real but list the wrong author or date. More subtly, all the identifying details could be right while the paper says something narrower, or quite different, from what the AI's answer claims. That last version is harder to spot because an ordinary search gives you a satisfying result and it is tempting to stop there."
+    },
+    {
+      "type": "p",
+      "text": "Imagine a forwarded message says a report proves that a rule applies to every college in India. A real-looking ministry link opens. The document turns out to be an advisory addressed to a particular set of institutions, not a universal rule. The link did its job; your reasoning still needs one more step. Ask whom the document is addressed to, when it came out, and what it actually asks people to do. A citation is a route to evidence, not the evidence itself."
     },
     {
       "type": "h2",
-      "text": "Give the model a smaller job"
+      "text": "How to make an AI answer checkable"
     },
     {
       "type": "p",
-      "text": "For a class assignment, start with a retrieved source you can read. Ask the model to explain a passage, identify assumptions, or point out where the author stops short of a stronger conclusion. Treat its explanation as a draft and compare it with the passage. Giving a model relevant evidence helps you check its work; it isn't a guarantee that the model will use it correctly."
+      "text": "Ask for a claim and the evidence separately. Instead of \"write three paragraphs and give sources,\" ask which source supports a specific assertion and where in that source you can read it. If the answer names an authoritative document, open that document through the publisher, court, journal or agency. Ignore the model's assurances while you check. Asking the same system \"are you sure this is real?\" invites it to produce another plausible sentence. Searching for the underlying material is a separate action."
     },
     {
       "type": "p",
-      "text": "The aim isn't to verify every harmless turn of phrase. Start with the claims that would change your decision or make you look careless if they turned out to be wrong."
+      "text": "Next, compare the claim to the passage. Does the source report a result about 36 volunteers or the entire population? Was it describing something in the past or predicting a future result? Is the paragraph the author's judgment, or a quotation from somebody the author later disputes? Keep a note of the page, paragraph or table. That note makes a future reader's job easier and forces you to face the exact gap between the claim and the evidence."
+    },
+    {
+      "type": "p",
+      "text": "If you cannot get the underlying material, lower the confidence or remove the claim. \"The agency's press release says it plans to do this\" is often more useful than a more dramatic sentence that drops both the attribution and the word \"plans.\" A summary of a paywalled paper can be a lead, but it cannot establish what the full methods say if you never saw them. The more the claim could mislead someone about a person, a law or a current risk, the less you should ask them to take on trust."
+    },
+    {
+      "type": "p",
+      "text": "The fun part is that this skill works outside AI. Try it the next time you see a screenshot with a footnote somebody has cropped out. Recover the original. Read the part above and below the line everyone is sharing. Sometimes the screenshot is accurate. Sometimes it is right in one sense and misleading in another. In both cases you come away with something the first person to forward it did not give you: a reason to believe, qualify or reject the claim that somebody else can check."
     }
   ],
   "source": {
-    "label": "NIST: Generative AI risk profile",
-    "url": "https://nvlpubs.nist.gov/nistpubs/AI/NIST.AI.600-1.pdf"
-  }
+    "label": "U.S. District Court: Mata v. Avianca, sanctions order",
+    "url": "https://www.nhd.uscourts.gov/sites/default/files/pdf/Mata-v-Avianca-sanctions-order.PDF"
+  },
+  "sources": [
+    {
+      "label": "U.S. District Court: Mata v. Avianca, sanctions order",
+      "url": "https://www.nhd.uscourts.gov/sites/default/files/pdf/Mata-v-Avianca-sanctions-order.PDF"
+    },
+    {
+      "label": "NIST AI 600-1: Generative AI risk profile, section 2.2",
+      "url": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf"
+    }
+  ]
 }

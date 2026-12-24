@@ -2,35 +2,70 @@
   "id": "backup-restore-drill",
   "title": "A backup is only as good as its restore",
   "topic": "Cybersecurity",
-  "minutes": 2,
+  "description": "A fictional recovery drill shows why a green backup dashboard can hide a business that still cannot get back to work.",
+  "minutes": 3,
   "blocks": [
     {
       "type": "p",
-      "text": "Imagine your coursework is in a cloud folder that syncs with your laptop. You delete a file by mistake. The deletion syncs. Syncing has done exactly what it promised, even though what you wanted was a second copy you could get back. Version history might help, but it is worth checking how far back it goes and what happens if you also lose access to the account."
+      "text": "The owner of a small shop wants to know whether the business can open tomorrow. The invoices are in an app, the customer records are in a database, and the last machine that ran both is unavailable. The person who set up the backup says it completed at 02:00. That is a decent answer to a different question. Can the shop open? To know that, somebody has to restore the data, start the app and check whether a person can use it."
+    },
+    {
+      "type": "p",
+      "text": "A backup dashboard is designed to tell you about the copying process. It might know the size of the latest copy, how long the job took, and whether it returned an error. For the shop, what matters is whether a particular sale made yesterday is still there and whether staff can add a new one. Those are things a real recovery drill can test without waiting for an emergency."
     },
     {
       "type": "h2",
-      "text": "Give the backup its own exit route"
+      "text": "Two clocks, one uncomfortable conversation"
     },
     {
       "type": "p",
-      "text": "An offline copy is useful because the system that edits your everyday files cannot constantly reach it. Think of an external drive disconnected after a copy finishes. Encrypt sensitive backups and store the recovery information somewhere you can still reach if you lose your main device. A perfectly healthy encrypted backup is no help if its only recovery key is on the broken laptop."
+      "text": "Give the fictional shop two numbers. The first is how much recent data it can lose and still manage. Could staff re-enter half an hour of sales from receipts? An entire day? That is the idea behind the recovery point objective. It helps the business choose how often to protect changing data. If the last usable copy is from last night, a five-minute restore still leaves today's transactions missing."
+    },
+    {
+      "type": "p",
+      "text": "The other number is how long the shop can function without the service, the recovery time objective. A copy from only ten minutes before the incident looks excellent until you learn that getting it out of storage and running the app will take three days. The objectives answer different questions and both should be agreed with the people who do the work. An IT team does not get to call eight hours acceptable without knowing what happens at the counter in those eight hours."
     },
     {
       "type": "h2",
-      "text": "Do a small restore before you need a big one"
+      "text": "The day you discover the missing piece"
     },
     {
       "type": "p",
-      "text": "Choose an ordinary folder with a few different file types. Restore it into an empty test folder rather than writing over the original. Open a couple of files and check that the latest version you need is there. Notice what the process assumes: a working password, enough spare space, perhaps a second device or a cable you don't have."
+      "text": "Run a small drill in an isolated, authorized test environment. Give the person doing it only the materials that would be available if the main system really were out. That constraint teaches you more than inviting the system's author to fix every problem as it appears. If the instructions say \"ask Meera for the key\" and Meera is on leave, record the dependency. If the database comes back but the app cannot reach it because the config was never backed up, record that too. Take care with customer data and use test data or a restricted environment appropriate to your policy."
     },
     {
       "type": "p",
-      "text": "A team has two other questions: how much work can we afford to lose, and how long can we work without the system? A nightly backup may be fine for a shared reading list and inadequate for a system that takes orders all day. A restore drill gives you evidence for both answers. CISA recommends keeping offline, encrypted backups of critical data and regularly testing that they are usable."
+      "text": "Choose something more demanding than \"I opened a file.\" Ask somebody to find a known transaction, check accompanying records, and test an important workflow using the recovered copy. Note how long each stage took, from getting access to the backup to declaring the app usable. For a ransomware scenario, a suspected compromise also changes which recovery point you trust. The most recent copy may include damaged data or depend on credentials you cannot safely use. Do not reconnect a recovery environment until the incident and recovery leads agree it is safe."
+    },
+    {
+      "type": "p",
+      "text": "CISA's StopRansomware guide recommends keeping protected backups offline and regularly testing availability and integrity in a disaster-recovery situation. NIST's practical work on recovering from destructive events focuses on being able to trust the accuracy and precision of recovered data. Both point to a simple gap: possessing a copy is not proof that the copy can bring back the business."
+    },
+    {
+      "type": "h2",
+      "text": "Give the drill a result someone can act on"
+    },
+    {
+      "type": "p",
+      "text": "A useful report does not say \"Recovery tested, all good.\" It says something like this: \"The invoices app returned in 90 minutes; the latest usable records were 14 hours old. The plan promised a two-hour recovery and a four-hour data gap. We met one goal and missed the other. We also relied on a config file that was not in the documented backup.\" That tells a manager exactly what to fix and the next drill exactly what to try again. Avoid promising that the next recovery will take 90 minutes simply because the test did; the real event may affect different services or people."
+    },
+    {
+      "type": "p",
+      "text": "For a small practice run, use a sample spreadsheet or a test app you own. Make a copy. Change a few records. Set a timer and bring back the earlier state somewhere separate. Open it and find an entry you know should be there. Then list what you would be unable to recover. You have just learned more about the plan than a row of green ticks could tell you. The backup job did its job. Now you know whether recovery can do its own."
     }
   ],
   "source": {
-    "label": "CISA: #StopRansomware Guide",
+    "label": "CISA: StopRansomware Guide",
     "url": "https://www.cisa.gov/stopransomware/ransomware-guide"
-  }
+  },
+  "sources": [
+    {
+      "label": "CISA: StopRansomware Guide",
+      "url": "https://www.cisa.gov/stopransomware/ransomware-guide"
+    },
+    {
+      "label": "NIST SP 1800-11: Recovery from ransomware and destructive events",
+      "url": "https://csrc.nist.gov/pubs/sp/1800/11/final"
+    }
+  ]
 }

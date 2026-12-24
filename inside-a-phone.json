@@ -2,23 +2,66 @@
   "id": "inside-a-phone",
   "title": "What runs inside a phone?",
   "topic": "Technology",
-  "minutes": 1,
+  "description": "Tap a downloaded article and follow that single action through an Android app, its storage and the hardware beneath it.",
+  "minutes": 3,
   "blocks": [
     {
       "type": "p",
-      "text": "Press a letter on your phone and a few things happen before it appears. A touch sensor tells the phone where your finger landed. The operating system sends that information to the keyboard. The keyboard decides which letter you meant, and the app puts that character into a line of text."
+      "text": "Put an Android phone in airplane mode and tap a downloaded article. It opens. Nothing about that feels like a little technical miracle unless the app used to show a blank screen. When the text appears, several layers have done their jobs without asking a server for the words. The browser or reader knew which article you meant. Storage returned the saved text. The system turned your touch into an event and the words into something the display could draw. People call that whole thing \"the phone,\" but it helps to be able to pull the parts apart."
     },
     {
       "type": "h2",
-      "text": "One small job at a time"
+      "text": "Start under your finger"
     },
     {
       "type": "p",
-      "text": "While that happens, the phone may also be playing a song or downloading a photo. Your apps share the hardware. The operating system gives them time on the processor, manages memory, and mediates access to things like the microphone and the network."
+      "text": "The screen has hardware to detect touch. Android eventually gets a representation of where and when you touched, decides which part of the display the input belongs to, and passes it to the appropriate app. The reader still has to decide what the gesture means. A tap on a title should open the article. The same finger movement, if long enough or interpreted as a swipe, might scroll the list. Your touch does not arrive at the storage chip as a command to fetch a file. It arrives at software that knows what a title on this particular screen does."
     },
     {
       "type": "p",
-      "text": "Next time an app asks to use your microphone, imagine a door between the app and the hardware. The permission dialog is the phone asking you whether to open it."
+      "text": "The fastest way to make the phone easier to reason about is to separate a request from the thing that fulfills it. Apps use interfaces that Android supplies, rather than each having to know the model of screen or storage inside a particular phone. The Android Open Source Project's architecture guide describes framework APIs, system services, hardware abstraction layers and the kernel. Those layers are not separate computers. They are different responsibilities in the same machine."
+    },
+    {
+      "type": "h2",
+      "text": "The useful stuff you never see"
+    },
+    {
+      "type": "p",
+      "text": "A system service can do work on behalf of apps. The AOSP guide gives the example of SurfaceFlinger, part of Android's graphics display system. An app is concerned with drawing its own interface. The system needs to put that work together with other visible pieces on the screen. It should not be up to your e-reader to implement the status bar or decide how to combine its pixels with those of an unrelated system surface."
+    },
+    {
+      "type": "p",
+      "text": "At lower levels, a hardware abstraction layer gives Android standard ways to talk to implementations supplied for different devices. This lets higher layers rely on a shared interface without having to care about every hardware difference. The kernel manages low-level work such as scheduling processes and making memory and hardware resources available. Once you see those roles, it is easier to understand why two Android phones can run similar apps while using different hardware, and why an issue on just one model can be hard to reproduce on another."
+    },
+    {
+      "type": "h2",
+      "text": "Saved is not the same thing as still open"
+    },
+    {
+      "type": "p",
+      "text": "Now go back to the article. The text visible on screen might be backed by temporary memory while you are reading. The downloadable copy must persist somewhere else if you expect to reopen it after closing the app. The phone's durable storage and working memory solve different problems. Keeping a tab alive is not proof its contents will be available after the browser starts from scratch without a connection."
+    },
+    {
+      "type": "p",
+      "text": "A browser-based offline reader also has two jobs. It needs enough of the app itself to show buttons and draw the reader, and it needs the body of each article you chose to save. It can succeed at one job and fail at the other. If the home screen loads offline but a title will not open, you have learned something: some of the app was available locally, but that article or its lookup may not have been. If neither loads, the starting problem is different. Test both by saving a read, closing the app, turning off mobile data and Wi-Fi, and reopening it. Making the test repeatable matters more than seeing one lucky result."
+    },
+    {
+      "type": "p",
+      "text": "The same habit works for other phone puzzles. If the first map screen shows up offline but you cannot find a particular route, ask what was saved, what needed a new calculation, and what has to come from a network. If a photo shows in an app but disappears when you close your account, ask whether you ever had the original file locally. You do not need a schematic to ask those questions. You only need to notice that the thing on the screen, the software that put it there and the durable copy you expect to own are three different things."
+    }
+  ],
+  "source": {
+    "label": "Android Open Source Project: Architecture overview",
+    "url": "https://source.android.com/docs/core/architecture?authuser=00"
+  },
+  "sources": [
+    {
+      "label": "Android Open Source Project: Architecture overview",
+      "url": "https://source.android.com/docs/core/architecture?authuser=00"
+    },
+    {
+      "label": "Android Developers: Platform architecture",
+      "url": "https://developer.android.com/guide/platform?authuser=00"
     }
   ]
 }

@@ -2,39 +2,70 @@
   "id": "india-chip-supply-chain",
   "title": "What counts as making a chip in India?",
   "topic": "World affairs",
-  "minutes": 2,
+  "description": "An Indian-designed chip can be fabricated abroad and still be a real achievement. Follow the stages to see what Semicon 2.0 is trying to change.",
+  "minutes": 3,
   "blocks": [
     {
       "type": "p",
-      "text": "A headline says India is building a chip plant. That could mean a plant that makes circuits on wafers or a plant that packages chips made elsewhere. Both are parts of manufacturing. They do different work, need different equipment and tell you different things about the country's supply chain."
-    },
-    {
-      "type": "h2",
-      "text": "From a design to a part you can use"
+      "text": "Take the chip inside a wearable that reads your pulse. When somebody holds one up at a conference and says it was made in India, what did India actually do? The obvious answers, \"all of it\" and \"none of it,\" are usually the least useful. One company may design the chip, another may etch it onto silicon, and a third may turn the piece of silicon into something a device maker can put onto a board. Where each job happens tells you a different story."
     },
     {
       "type": "p",
-      "text": "A chip design specifies what its circuits should do. A fabrication plant, usually shortened to fab, builds circuits on a wafer. After fabrication, the individual chips need to be separated, tested and put into packages that connect them to the rest of a device. A packaged chip inside a factory controller might have been designed, fabricated and packaged in three places. Its final label doesn't tell you where each step happened."
+      "text": "India's December 2026 launch of the design pillar under Semicon 2.0 offered a good example. The government's Press Information Bureau cited a health chip from Sophrosyne Technologies with an ECG design fabricated by TSMC on a 65-nanometre process. It said the chip had been validated, while production plans for a later version were in the future. There is no contradiction in calling this an Indian design and naming a foreign foundry. The distinction is precisely what makes it interesting."
     },
     {
       "type": "h2",
-      "text": "What the July 2026 decision actually said"
+      "text": "A trip through the supply chain"
     },
     {
       "type": "p",
-      "text": "India's Press Information Bureau announced Cabinet approval of Semicon 2.0 on 15 July 2026, with a budget outlay of ₹1,27,500 crore. The package spans design, manufacturing equipment and materials, fabrication, packaging and testing, research, and training. Looking back at the first programme, the same statement listed nine packaging units among twelve approved manufacturing units. Those were approvals, not a claim that all twelve were producing chips."
+      "text": "The design stage is deciding what the chip does and turning those decisions into something you can manufacture. For a health device, that might include making sense of a faint electrical signal in a tiny, power-constrained product. The design team chooses tradeoffs and tests the design before committing it to silicon. Intellectual property can stay with the designers even if the factory that makes it is in another country. That ownership matters when the same team wants to improve or license the design."
+    },
+    {
+      "type": "p",
+      "text": "Fabrication is the part most people picture: layers of material patterned on a circular wafer, repeated over many copies of a design. A fab is a factory for that work. Different kinds of parts call for different manufacturing processes. A process used for a sensor or an inexpensive controller does not become worthless because a top-end phone processor uses a smaller node. Cost, power, reliability and what the chip needs to do all matter. Asking which node a fab makes is useful. Asking what customers can do with its output is better."
+    },
+    {
+      "type": "p",
+      "text": "After fabrication, pieces of the wafer have to be turned into saleable parts. Packaging protects the silicon and makes it connect to the rest of the product. Testing helps separate good parts from faulty ones and checks what each can reliably do. Packaging and testing are not identical to making the wafer. They are still engineering work that has to happen before the chip can ship in a product, and advanced packaging can join multiple pieces of silicon in one package."
     },
     {
       "type": "h2",
-      "text": "How to read the next announcement"
+      "text": "Count milestones carefully"
     },
     {
       "type": "p",
-      "text": "When you see an investment figure, look for the milestone beside it. Is this an approval, a plant under construction, a test run, or a line producing chips for paying customers? Then look at the intended product. A process used for equipment in a car or factory isn't trying to win the same race as the latest phone processor. Those two questions are more useful than asking whether one investment makes India self-sufficient."
+      "text": "The government's September roadmap described Semicon 2.0 as a programme spanning design, equipment and materials, fabs, advanced packaging, applied research and talent. In December, the government said twelve projects were approved under the previous phase and five had begun commercial production. Read that last phrase alongside the kinds of projects in the programme. Five projects in production does not mean five wafer fabs. Micron's own account of starting commercial production at Sanand in February makes the distinction concrete: the plant turns wafers from the company's global manufacturing network into finished memory and storage products. That is not a wafer fab. It is a factory doing a different part of the work."
+    },
+    {
+      "type": "p",
+      "text": "Look again at that ECG chip. \"Design validated on silicon\" tells you the team has more than a drawing. It still does not tell you how many customers are placing orders, whether a later version will hit its launch target, or whether the devices that use it will succeed. Those are independent milestones. The reverse mistake is common too: dismissing a working design because it uses a foundry abroad ignores value already created and an ordinary way the industry works."
+    },
+    {
+      "type": "p",
+      "text": "For the next chip headline, try four questions. What stage is the headline describing? Who owns the design? Where does fabrication or packaging happen? And is the milestone an announcement, a tested sample, or shipments to customers? If the news item cannot tell you, it may be missing the part you most want to know. These questions make project announcements easier to compare without insisting that every contribution must look like a cutting-edge fab."
+    },
+    {
+      "type": "p",
+      "text": "The interesting test for India is whether more links of that chain turn into work companies and customers keep coming back for. A working prototype, a packaging line serving customers and a fab at volume would each be worth noticing for different reasons. They would also leave different bottlenecks unresolved. That is why the next useful story will have names, places and stages, rather than a single shiny chip and a flag."
     }
   ],
   "source": {
-    "label": "India Press Information Bureau: Semicon 2.0 approval",
-    "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2284796&lang=1&reg=6"
-  }
+    "label": "India Press Information Bureau: Design pillar, December 2026",
+    "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2351749&lang=1&reg=3"
+  },
+  "sources": [
+    {
+      "label": "India Press Information Bureau: Design pillar, December 2026",
+      "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2351749&lang=1&reg=3"
+    },
+    {
+      "label": "India Press Information Bureau: Semicon 2.0 roadmap, September 2026",
+      "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2311726&lang=1&reg=48"
+    },
+    {
+      "label": "Micron: Opening of the Sanand assembly and test facility",
+      "url": "https://investors.micron.com/news/press-release/2026/Micron-Celebrates-Opening-of-Indias-First-Semiconductor-Assembly-and-Test-Facility-02-28-2026/default.aspx"
+    }
+  ]
 }

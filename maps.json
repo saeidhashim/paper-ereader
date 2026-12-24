@@ -2,23 +2,66 @@
   "id": "maps",
   "title": "How maps leave things out",
   "topic": "Design",
-  "minutes": 1,
+  "description": "A road, a river and a bus stop can all vanish as you zoom out. The trick is deciding which details a useful map cannot afford to lose.",
+  "minutes": 3,
   "blocks": [
     {
       "type": "p",
-      "text": "A station map doesn’t tell you where the bakery is. It tells you which platform to stand on. A neighbourhood map might do the opposite. Both are useful because each leaves something out."
+      "text": "Imagine drawing the way from your hostel to college for someone who has never made the trip. You might start with the main road, the correct junction, and a landmark that tells them they have gone too far. It would be a poor map if it showed every bend but left out the turn. It might also be a good map even if you did not get the exact distance between two houses right. You would have chosen details by asking what the person needs to do."
     },
     {
       "type": "p",
-      "text": "Think about how you’d draw the way to your favourite café for a friend. You might skip three streets and mark the blue gate where they need to turn. The gate matters more than the exact shape of the road."
+      "text": "A cartographer has the same problem with more data. On a detailed map there is room for individual buildings and bends in a stream. Zoom out and the buildings overprint each other. The stream starts to look like a tangled thread. Pull back further and a useful place label can hide an entire neighborhood. Showing everything the database knows is no longer a way to be accurate in practice. It is a way to hide the answer in a pile of marks."
     },
     {
       "type": "h2",
-      "text": "What makes the cut?"
+      "text": "Four kinds of useful distortion"
     },
     {
       "type": "p",
-      "text": "Start with the question the map is meant to answer. If it helps someone take the next turn, it belongs. If it doesn’t, leave it for a different map."
+      "text": "Britain's Ordnance Survey calls this work generalisation. Some operations are straightforward. Elimination removes a feature that is not useful at the new scale, such as an individual bus stop from a regional map. Simplification might smooth a little river bend so that the shape of the river can still be read without every turn getting its own mark. What matters is keeping enough of the shape to recognize the feature, not keeping every point."
+    },
+    {
+      "type": "p",
+      "text": "Then there are choices that look wrong on purpose. A road needs to be visible, so its drawn width may be much greater than its physical width at that scale. Think of how tiny a two-lane road would have to be to appear in correct proportion on a map of all Kerala. Cartographers can also displace features to stop them from covering each other. A road and river that run close together might be drawn slightly farther apart so you can tell both are there. The cartographer should still preserve the relationship you need, such as which side of the river the road is on or where the two cross."
+    },
+    {
+      "type": "p",
+      "text": "These edits involve judgment. A small bridge that looks expendable in a crowded database might be the reason a walking route is possible at all. Removing it will clean up the map and make the map worse. The river bend or footpath that seems irrelevant in a car is another story if you are hiking. Good generalisation makes the map more useful for its purpose, not more sparse for its own sake."
+    },
+    {
+      "type": "h2",
+      "text": "Try two maps of the same place"
+    },
+    {
+      "type": "p",
+      "text": "Pick a familiar junction and view it at two zoom levels. Start close enough to see minor roads and then zoom out until the name of the town begins to take over. Look for one detail that disappears, one that changes shape, and one label that moves. The street did not stop existing. You crossed a point where the map maker chose a different set of information for the screen."
+    },
+    {
+      "type": "p",
+      "text": "Now compare a local driving map to a topographic map. The first helps decide where to turn. The second may tell you whether you are about to walk uphill for half an hour. Contour lines represent points at equal elevation; when they are close together for a given contour interval, elevation changes over a shorter horizontal distance. This tells you something a bare road line cannot. A tourist map may make a different choice and give landmarks more room, even if it leaves out both the smallest streets and the contour lines."
+    },
+    {
+      "type": "p",
+      "text": "The U.S. Geological Survey studies cartographic representation, including preparing geographic data for display at different scales. A useful lesson from this work is that more input data does not magically remove design choices. Better information can give you more control over which details to keep. Somebody still has to decide what the resulting map is for."
+    },
+    {
+      "type": "p",
+      "text": "Think back to your directions from hostel to college. If you send them to a friend on a scooter, a large landmark and the right turn might be enough. If the friend is walking in the rain, a covered stretch or a crossing with some shelter might matter more. You would draw a different map even though the street has not changed. That is where the map's point of view comes from. It tells you something about the place and something about the trip it expects you to make."
+    }
+  ],
+  "source": {
+    "label": "Ordnance Survey: Cartographic generalisation",
+    "url": "https://docs.os.uk/more-than-maps/geographic-data-visualisation/guide-to-cartography/generalisation"
+  },
+  "sources": [
+    {
+      "label": "Ordnance Survey: Cartographic generalisation",
+      "url": "https://docs.os.uk/more-than-maps/geographic-data-visualisation/guide-to-cartography/generalisation"
+    },
+    {
+      "label": "U.S. Geological Survey: Cartographic representation",
+      "url": "https://www.usgs.gov/centers/cegis/science/cartographic-representation"
     }
   ]
 }

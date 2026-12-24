@@ -2,39 +2,74 @@
   "id": "soc-alert-first-15",
   "title": "What a SOC does in the first 15 minutes",
   "topic": "Cybersecurity",
-  "minutes": 2,
+  "description": "Follow a suspicious sign-in from a noisy alert to a handoff another analyst could act on.",
+  "minutes": 3,
   "blocks": [
     {
       "type": "p",
-      "text": "A dashboard calls a sign-in suspicious. The username is real, and the sign-in came from an unfamiliar device. Is it an account takeover or somebody who just replaced their phone? The first job in a security operations centre (SOC) is to separate what the alert actually shows from the story you can imagine around it."
+      "text": "It is 09:12 and a sign-in alert lands with a frightening label: impossible travel. The same employee seems to have signed in from the company's usual region and then from somewhere thousands of kilometres away. You are the newest analyst on shift. You can click a button to escalate. You can also spend the rest of the morning trying to prove nobody has ever logged in from either of those places. Neither is the first move. First, find out what the system actually observed."
+    },
+    {
+      "type": "p",
+      "text": "This is a fictional alert. The 15 minutes are a way to follow the thinking, not a service target. A real security operations centre may have strict escalation times, and it should be clear before you take a shift what you can do yourself."
     },
     {
       "type": "h2",
-      "text": "Start with a timeline"
+      "text": "09:12: Turn the alert back into events"
     },
     {
       "type": "p",
-      "text": "Record the account, the timestamp and time zone, which system raised the alert, and whether the sign-in succeeded. Then look at nearby events from systems your team is allowed to use: identity logs, device records and help-desk tickets. A new device on its own tells you little. A new device followed by an unexpected password reset and a sensitive account change is harder to explain away."
+      "text": "In identity telemetry there is a difference between an event and the reason someone flagged it. \"Successful interactive sign-in at 09:10\" is an event. \"This looks like impossible travel\" is a judgment based on signals. Internet addresses can be clues without being reliable street addresses. A VPN may make an ordinary employee's traffic appear to come from an unusual place. If a location claim matters, find out what the provider means by location and what evidence supports it."
     },
     {
       "type": "p",
-      "text": "Look for a benign explanation without assuming one. If the help desk recently issued a replacement laptop, check that the timestamps and asset ID actually match. Confirm details with the user through a known company contact route, not by trusting a reply from the account you are investigating."
+      "text": "Open the underlying record. Is it a success, a failed attempt, or an entry for something that happened without the person actively typing their password? Is this the account you think it is? What application was involved? Put both events into the same time zone and write down the record identifiers. \"Two logins three minutes apart\" is worth less than \"two successful events, timestamps and log IDs attached.\" If the first event is a failure and your note calls it a success, everyone after you starts with the wrong story."
     },
     {
       "type": "h2",
-      "text": "Decide what you know and what comes next"
+      "text": "09:17: Try two explanations"
     },
     {
       "type": "p",
-      "text": "You may find that you have only enough evidence to escalate. That's fine. Write a handoff that says which facts you confirmed, what you didn't check, what could be affected, and which decision needs the next analyst. If urgent containment is needed, follow the team's approval rules and runbook. Disabling an account can interrupt real work, but delay can matter too."
+      "text": "A colleague says the company's VPN has been acting up. That is useful context, not a conclusion. Ask whether the time and network in the sign-in match what the organisation knows about that VPN. Look for a managed device already associated with this account. See whether the employee opened a help-desk request for a replacement laptop or a move to a new phone. Use the records available to your team; do not treat something you cannot see as something that did not happen."
     },
     {
       "type": "p",
-      "text": "Good notes make the alert useful after your shift ends: someone else should be able to pick up the investigation without asking what you meant by “looks bad.” NIST's incident-response guidance treats preparation, detection, response and recovery as related work. The title's 15 minutes are a framing device, not a universal deadline."
+      "text": "Now try the less comfortable explanation. The unusual event might actually be unauthorized. Is there a second event with a different kind of evidence, such as a security-setting change the employee did not request? Is there a reason this account deserves immediate attention, such as access to sensitive systems? Reach the employee through an established route if the runbook permits it. A reply from the very account you are investigating is a poor way to establish who controls it."
+    },
+    {
+      "type": "p",
+      "text": "Microsoft's Entra investigation guide gives examples of the context an identity platform can put in front of an analyst, including sign-in details and risk detections. Use that context to ask a sharper question. Do not let a product's score substitute for the answer."
+    },
+    {
+      "type": "h2",
+      "text": "09:25: Write the note you would want to inherit"
+    },
+    {
+      "type": "p",
+      "text": "Imagine the next shift opens a case that says only \"Impossible travel. Looks bad.\" That person has to redo your work and guess how urgent it is. A stronger note might read: \"09:10 sign-in succeeded; device is not recognized in our inventory. The office-side event matches known activity. No user confirmation yet. Please review the linked identity events and decide whether to contain under the account-compromise runbook.\" If you did not check for subsequent activity, say that. If you did, record the time range. You can communicate urgency without claiming certainty."
+    },
+    {
+      "type": "p",
+      "text": "Containment is a team decision with tradeoffs. An account restriction can block an employee doing real work; leaving access active can let an incident grow. On a junior shift, success may mean recognizing when evidence is enough for the on-call lead to make that call, then reaching them promptly. NIST's incident-response guidance puts this work inside a broader practice that includes preparation and recovery. The policies you follow under pressure should already exist before the alert does."
+    },
+    {
+      "type": "p",
+      "text": "Try it both ways: if the employee confirms a replacement device and the telemetry supports that story, what stays in the case note? If the employee denies the sign-in but the device records are incomplete, what do you escalate? The same habit helps with both answers. Write what you verified, name the gap, and tell the next person what decision remains."
     }
   ],
   "source": {
-    "label": "NIST: Incident response recommendations",
+    "label": "NIST SP 800-61 Rev. 3: Incident response recommendations",
     "url": "https://csrc.nist.gov/pubs/sp/800/61/r3/final"
-  }
+  },
+  "sources": [
+    {
+      "label": "NIST SP 800-61 Rev. 3: Incident response recommendations",
+      "url": "https://csrc.nist.gov/pubs/sp/800/61/r3/final"
+    },
+    {
+      "label": "Microsoft Learn: Investigate risk with Microsoft Entra ID Protection",
+      "url": "https://learn.microsoft.com/en-us/entra/id-protection/howto-identity-protection-investigate-risk"
+    }
+  ]
 }
