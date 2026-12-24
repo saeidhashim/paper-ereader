@@ -1,0 +1,91 @@
+{
+  "id": "statue-of-liberty-fundraiser",
+  "title": "Ten cents for the Statue of Liberty",
+  "topic": "History",
+  "description": "A family sends pocket change to a newspaper, and helps give the Statue of Liberty somewhere to stand.",
+  "minutes": 3,
+  "blocks": [
+    {
+      "type": "p",
+      "text": "In March 1885, a man named Philip Bender wrote to a New York newspaper with a list of names and small sums of money. He and Eliza gave fifty cents each. The children gave what they could. Next to Leonard's name was ten cents. Next to Alice's was another ten."
+    },
+    {
+      "type": "p",
+      "text": "The money was going toward the Statue of Liberty. More precisely, it would pay for something the statue didn't have: a place to stand."
+    },
+    {
+      "type": "h2",
+      "text": "The gift that couldn't stand up"
+    },
+    {
+      "type": "p",
+      "text": "The statue was built in France and paid for with money raised there. But the Americans had agreed to provide its pedestal, the great stone base that would hold it up. An American committee had spent years raising money. It had enough to start construction, then ran short. The island in New York Harbor was ready to receive a gift that it could not yet put on display."
+    },
+    {
+      "type": "p",
+      "text": "By early 1885, the committee was still roughly $100,000 short. State and federal efforts to provide money hadn't solved the problem. Waiting for a few people with enough money to close the gap hadn't worked either. Then Joseph Pulitzer tried something that made sense for a man who owned a newspaper. Instead of looking for one person who could write a very large cheque, he gave a great many people a place to send whatever they had."
+    },
+    {
+      "type": "p",
+      "text": "In March, his newspaper, The New York World, asked its readers to help finish the pedestal. It promised to print the names of contributors, whatever the size of the gift. If you could spare ten cents, you could send ten cents. Your name could appear alongside somebody who had sent considerably more."
+    },
+    {
+      "type": "h2",
+      "text": "What the next reader saw"
+    },
+    {
+      "type": "p",
+      "text": "Think about picking up the newspaper after a few days. The story didn't end with the publisher saying money was needed. Now you could see who had answered. A family across the river in Jersey City had worked out what it could give. Schoolchildren took part. The lists let you see people getting involved before you had decided whether to join them."
+    },
+    {
+      "type": "p",
+      "text": "It was good for the newspaper too. The National Park Service notes that printing the donors' names helped sales. There was a reason to look at the next day's paper: maybe your name was in it, or a name you knew. Today we call it crowdfunding when enough people make small contributions to pay for something together. This version needed no website. It needed a newspaper people could get hold of and a way to keep showing them what was happening with their money."
+    },
+    {
+      "type": "p",
+      "text": "While the drive was still under way, the statue reached New York from France. It had been taken apart for the voyage and came in crates. The gift had arrived, but the pedestal was still under construction. Then, in August, The World announced that the drive had brought in more than $100,000. Most gifts had been about a dollar or less."
+    },
+    {
+      "type": "h2",
+      "text": "The bill after the good news"
+    },
+    {
+      "type": "p",
+      "text": "A fundraising announcement and a finished building are two different things. In March the following year, Henry Foster Spaulding, the committee's treasurer, wrote to Pulitzer. The National Park Service still has the letter. It asked for $11,000 to keep work on the pedestal going. The small gifts had changed what the committee could do, but there were still bills to pay and work to finish."
+    },
+    {
+      "type": "p",
+      "text": "In October 1886, boats went out into the harbour for the statue's dedication. This time there were no crates to account for. People could look up and see the figure on the stone base. The newspaper's drive hadn't bought the statue, and it hadn't paid the whole cost of the pedestal. It had helped get the unfinished part built."
+    },
+    {
+      "type": "p",
+      "text": "Go back to Bender's letter for a moment. If the paper had only printed a final total, the story would be about a newspaper raising a large sum. Because it made room for the smaller entries, we can also see how a child with ten cents fitted into a project big enough to change the view of New York Harbor. Nobody had to pretend the dime would buy a whole stone. It was enough to give Leonard a line in the newspaper and a part in what went up on the island."
+    }
+  ],
+  "source": {
+    "label": "National Park Service, Joseph Pulitzer and the pedestal campaign",
+    "url": "https://www.nps.gov/stli/learn/historyculture/joseph-pulitzer.htm"
+  },
+  "sources": [
+    {
+      "label": "National Park Service, Joseph Pulitzer and the pedestal campaign",
+      "url": "https://www.nps.gov/stli/learn/historyculture/joseph-pulitzer.htm"
+    },
+    {
+      "label": "National Park Service, history of the statue and the treasurer's 1886 letter",
+      "url": "https://home.nps.gov/elis/learn/historyculture/history-of-the-statue-of-liberty.htm"
+    },
+    {
+      "label": "National Park Service, the statue's voyage to New York",
+      "url": "https://www.nps.gov/stli/learn/historyculture/pulitzer-in-depth.htm"
+    },
+    {
+      "label": "Columbia University Libraries, Pulitzer's papers and the dedication",
+      "url": "https://online-exhibitions.library.columbia.edu/exhibits/show/pulitzer/the-statue-of-liberty"
+    },
+    {
+      "label": "BBC, Rodrigo Davies on the fundraiser and the Bender family's donations",
+      "url": "https://www.bbc.com/news/magazine-21932675"
+    }
+  ]
+}
