@@ -1,0 +1,95 @@
+{
+  "id": "first-transatlantic-telegram",
+  "title": "Sixteen hours for a telegram",
+  "topic": "Technology history",
+  "description": "The Queen's 98-word telegram took sixteen hours to cross the Atlantic. New York set off fireworks anyway.",
+  "minutes": 3,
+  "blocks": [
+    {
+      "type": "p",
+      "text": "In August 1858, Queen Victoria sent a message to the American president, James Buchanan. It was 98 words long. You could read it in under a minute. It took about sixteen hours to send."
+    },
+    {
+      "type": "p",
+      "text": "That was the good news. Ten days was a reasonable time for a steamship to cross the Atlantic. If your message was on that ship, it moved no faster than the ship did. The Queen's message had travelled through a cable on the ocean floor. For the first time, a reply could start back across the Atlantic before a ship carrying the original message would have come close to land."
+    },
+    {
+      "type": "h2",
+      "text": "Two ships, one cable"
+    },
+    {
+      "type": "p",
+      "text": "The American businessman Cyrus Field helped raise money for the cable. The first problem was getting it across the ocean in one piece. There were thousands of kilometres of wire to carry, and no single ship on the expedition could take the whole load. So two ships, the British Agamemnon and the American Niagara, each took half."
+    },
+    {
+      "type": "p",
+      "text": "Picture the two ships meeting in the middle of the Atlantic. The crews joined the ends on board, then lowered the joined cable into the water. One ship headed east toward Ireland. The other headed west toward Newfoundland. Each let out more cable as it went, like two people walking apart as a line unrolls between them. Except the line was sinking into water deep enough that, if it broke, they might never see it again."
+    },
+    {
+      "type": "p",
+      "text": "It did break, more than once. The crews had to control how fast it slipped over the stern. Put too much strain on it and it could snap. After the failures, the ships went back out in July 1858. This time they reached opposite shores with an unbroken line between them."
+    },
+    {
+      "type": "h2",
+      "text": "The fireworks worked a little too well"
+    },
+    {
+      "type": "p",
+      "text": "In New York, people celebrated with fireworks over City Hall Park. Sparks got under the metal covering of City Hall's dome. By the next morning the roof was burning. The printmakers Currier & Ives turned the fire into a picture, which you can still see in the Metropolitan Museum of Art's collection. A cable that had taken years to lay had managed to set a building on fire without coming anywhere near it."
+    },
+    {
+      "type": "p",
+      "text": "Meanwhile, the people operating the cable had a quieter problem. At the far end, the electrical signals were so weak that letters were hard to read. William Thomson had built a sensitive instrument that used a tiny moving mirror. The mirror made a spot of light move, so an operator could see a signal too faint for an ordinary instrument. Wildman Whitehouse, the company's chief electrician, tried a different approach: sending stronger pulses."
+    },
+    {
+      "type": "p",
+      "text": "The cable went silent within weeks. Those stronger pulses probably made things worse, but they weren't the only problem. The layer that kept the copper wire apart from the sea was uneven in places, and the cable had taken a beating on its way down. Getting both ends to shore had been hard enough. Keeping them talking was a different job."
+    },
+    {
+      "type": "h2",
+      "text": "The line they went back for"
+    },
+    {
+      "type": "p",
+      "text": "In 1865, a much larger ship, the Great Eastern, carried an improved cable all by itself. It made it more than halfway across before the cable snapped. The crew couldn't bring the broken end back up, so they marked the spot with a buoy and went home."
+    },
+    {
+      "type": "p",
+      "text": "The next summer the same ship left Ireland with a new cable. On July 27, 1866, it reached Heart's Content, Newfoundland. This line worked. Then the ship went back to see if it could fish up the old one too. It took over two weeks of attempts before the crew hooked the cable and got it aboard."
+    },
+    {
+      "type": "p",
+      "text": "They still had to find out if the old line worked. Below deck, the operators sent a signal to Ireland down a wire that had spent a year on the sea floor. In his diary, Daniel Gooch, who was on board, wrote that he felt as if his heart had stopped while they waited. Ireland answered. The crew joined the old line to fresh cable and brought that one ashore too."
+    },
+    {
+      "type": "p",
+      "text": "Eight years earlier, a short telegram had been enough to set off fireworks. Now there were two lines across the Atlantic. If one went quiet, there was another way to get a message through."
+    }
+  ],
+  "sources": [
+    {
+      "label": "Science Museum: Laying the transatlantic cable and recovering the 1865 line",
+      "url": "https://www.sciencemuseum.org.uk/objects-and-stories/how-perseverance-laid-first-transatlantic-telegraph-cable"
+    },
+    {
+      "label": "IEEE Spectrum: The first cable and the Queen's telegram",
+      "url": "https://spectrum.ieee.org/amp/the-first-transatlantic-telegraph-cable-was-a-bold-beautiful-failure-2650279216"
+    },
+    {
+      "label": "IEEE Communications Magazine: A history of transatlantic cables",
+      "url": "https://ieeexplore.ieee.org/document/4623705"
+    },
+    {
+      "label": "Smithsonian Libraries: What went wrong with the 1858 cable",
+      "url": "https://www.sil.si.edu/Exhibitions/Underwater-Web/uw-bold-and-cautious-02.htm"
+    },
+    {
+      "label": "Institution of Engineering and Technology Archives: The first cable",
+      "url": "https://www.theiet.org/membership/library-and-archives/the-iet-archives/archives-highlights/the-first-transatlantic-telegraph-cable-1858"
+    },
+    {
+      "label": "The Metropolitan Museum of Art: An 1858 print of the City Hall fire",
+      "url": "https://www.metmuseum.org/art/collection/search/655617"
+    }
+  ]
+}

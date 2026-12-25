@@ -12,5 +12,12 @@
     "topic": "History",
     "description": "A family sends pocket change to a newspaper, and helps give the Statue of Liberty somewhere to stand.",
     "minutes": 3
+  },
+  {
+    "id": "first-transatlantic-telegram",
+    "title": "Sixteen hours for a telegram",
+    "topic": "Technology history",
+    "description": "The Queen's 98-word telegram took sixteen hours to cross the Atlantic. New York set off fireworks anyway.",
+    "minutes": 3
   }
 ]
