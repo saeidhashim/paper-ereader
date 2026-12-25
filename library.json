@@ -19,5 +19,12 @@
     "topic": "Technology history",
     "description": "The Queen's 98-word telegram took sixteen hours to cross the Atlantic. New York set off fireworks anyway.",
     "minutes": 3
+  },
+  {
+    "id": "the-night-coffee-went-on-trial",
+    "title": "The night coffee went on trial",
+    "topic": "Islamic history",
+    "description": "A drink used in Yemeni Sufi vigils landed in front of jurists in Mecca. Then it gave strangers a place to talk.",
+    "minutes": 7
   }
 ]
